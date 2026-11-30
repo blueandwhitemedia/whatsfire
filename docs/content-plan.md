@@ -1,5 +1,7 @@
 # What's FIRE? content plan: pillars and first 10 articles (#12.8)
 
+> **Superseded Nov 30, 2026 by keyword plan v2 (#12.131):** `C:\Websites\domains\whatsfire.com\seo\keyword-plan-2026-11-30.md` and its keyword map. That plan uses measured DataForSEO volumes and moves the site to investing, accounts, tax and earning topics. The beginner list below (lean, fat, coast and barista FIRE and the rest) overlaps FIRE Institute and is kept only as the record.
+
 Draft for Jonathan's approval. Built from `docs/research/keyword-plan-30-2026-11.md` and `docs/brief.md`. Volumes are not measured. This order is an editorial guess; Search Console data decides the order once there is any (and DataForSEO numbers when #37 has them).
 
 ## Already live (3)
