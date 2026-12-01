@@ -36,7 +36,7 @@ export default function Footer() {
               Start your FIRE journey today.
             </p>
             <p className="text-navy/80 text-sm mt-1">
-              Get the free FIRE Starter Kit — no jargon, just a clear path forward.
+              Get the free FIRE Starter Kit. No jargon, just a clear path forward.
             </p>
           </div>
           <Link href="/start-here#email" className="btn-secondary shrink-0">
@@ -56,7 +56,7 @@ export default function Footer() {
               </span>
             </Link>
             <p className="mt-3 text-sm text-white/60 leading-relaxed">
-              Plain-English guides to financial independence and early retirement — for every income level.
+              Plain-English guides to financial independence and early retirement, for every income level.
             </p>
             <p className="mt-4 text-xs text-white/40">
               © {new Date().getFullYear()} What&apos;s FIRE. All rights reserved.
@@ -124,7 +124,7 @@ export default function Footer() {
         {/* Disclaimer */}
         <div className="mt-10 pt-8 border-t border-white/10">
           <p className="text-xs text-white/40 leading-relaxed max-w-4xl">
-            <strong className="text-white/60">Disclaimer:</strong> The information on What&apos;s FIRE? is for educational purposes only and is not financial, tax, or legal advice. Always consult a qualified financial advisor before making investment decisions. Some links on this site are affiliate links — we may earn a commission at no extra cost to you. See our{' '}
+            <strong className="text-white/60">Disclaimer:</strong> The information on What&apos;s FIRE? is for educational purposes only and is not financial, tax, or legal advice. Always consult a qualified financial advisor before making investment decisions. Some links on this site are affiliate links, and we may earn a commission at no extra cost to you. See our{' '}
             <Link href="/disclosure" className="underline hover:text-white/60 transition-colors">
               affiliate disclosure
             </Link>{' '}
