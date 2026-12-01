@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { useState } from 'react'
 import { cn } from '@/lib/utils'
+import FlameMark from '@/components/shared/FlameMark'
 
 const NAV_CATEGORIES = [
   { label: 'Investing', href: '/blog/investing' },
@@ -20,10 +21,10 @@ export default function Header() {
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2 flex-shrink-0">
+            <FlameMark className="h-7 w-7" />
             <span className="text-xl font-display font-bold text-navy">
               What&apos;s FIRE?
             </span>
-            <span className="hidden sm:block text-amber-500 text-lg">🔥</span>
           </Link>
 
           {/* Desktop nav */}

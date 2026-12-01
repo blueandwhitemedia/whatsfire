@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import FlameMark from '@/components/shared/FlameMark'
 
 const CONTENT_LINKS = [
   { label: 'FIRE Basics', href: '/blog/fire-basics' },
@@ -51,8 +52,9 @@ export default function Footer() {
           {/* Brand */}
           <div className="lg:col-span-1">
             <Link href="/" className="flex items-center gap-2">
+              <FlameMark className="h-7 w-7" />
               <span className="font-display font-bold text-xl text-white">
-                What&apos;s FIRE? 🔥
+                What&apos;s FIRE?
               </span>
             </Link>
             <p className="mt-3 text-sm text-white/60 leading-relaxed">
