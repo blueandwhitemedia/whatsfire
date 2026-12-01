@@ -24,6 +24,7 @@ export const metadata: Metadata = {
   },
   description:
     'Learn how to achieve financial independence and retire early. Plain-English guides, calculators, and tools for every income level.',
+  alternates: { canonical: './' },
   keywords: [
     'FIRE movement',
     'financial independence',
