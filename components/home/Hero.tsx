@@ -49,7 +49,7 @@ export default function Hero() {
 
           {/* Trust line */}
           <p className="mt-5 text-sm text-white/40">
-            Free guide. No spam. Unsubscribe any time.
+            Get the free FIRE Starter Kit and new guides by email, at most once a week. Unsubscribe any time.
           </p>
         </div>
       </div>

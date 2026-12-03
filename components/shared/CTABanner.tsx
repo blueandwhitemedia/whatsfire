@@ -9,8 +9,8 @@ interface CTABannerProps {
 }
 
 export default function CTABanner({
-  headline = 'Ready to start your FIRE journey?',
-  subheadline = 'Get the free FIRE Starter Kit — your step-by-step guide to financial independence.',
+  headline = 'Get the free FIRE Starter Kit',
+  subheadline = 'Your FIRE number, how long it takes, where the next dollar goes and how to reach your money before 59½.',
   ctaText = 'Get the Free Guide',
   ctaHref = '/start-here#email',
   variant = 'navy',

@@ -33,10 +33,10 @@ export default function Footer() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div>
             <p className="font-display font-bold text-navy text-lg">
-              Start your FIRE journey today.
+              Get the free FIRE Starter Kit.
             </p>
             <p className="text-navy/80 text-sm mt-1">
-              Get the free FIRE Starter Kit. No jargon, just a clear path forward.
+              Your number, your timeline and where the next dollar goes, with the 2026 and 2027 limits.
             </p>
           </div>
           <Link href="/start-here#email" className="btn-secondary shrink-0">

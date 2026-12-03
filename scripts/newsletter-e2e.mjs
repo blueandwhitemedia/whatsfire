@@ -1,4 +1,4 @@
-// whatsfire newsletter end-to-end test (#40.91). Run from a local session: node scripts/newsletter-e2e.mjs <out dir>
+// whatsfire newsletter end-to-end test (#40.91; Starter Kit checks added for #40.24). Run from a local session: node scripts/newsletter-e2e.mjs <out dir>
 // Afterwards delete .next (it was built with localhost test settings) before any other local build.
 // Builds whatsfire with test settings held in this process only, starts `next start`, drives the real signup forms in
 // headless Edge with real mouse input (elementFromPoint checked), reads the sent emails back from Resend, confirms,
@@ -104,7 +104,7 @@ try {
   await sleep(3000)
   check('start-here: click submit (real click)', (await clickSel('#email button[type=submit]')) === 'ok')
   const after = await waitText('#email', /Check your email/)
-  check('start-here: shows "Check your email"', /Check your email/.test(after) && /sent you a link to confirm/.test(after), after.slice(0, 140))
+  check('start-here: shows "Check your email"', /Check your email/.test(after) && /sent you a link to confirm/.test(after) && /Starter Kit is on its way/.test(after), after.slice(0, 160))
   await shot('1-start-here-success-390')
   check('nothing stored before confirming', (await api('GET', `/contacts/${encodeURIComponent(TO)}`)).status === 404)
 
@@ -121,6 +121,13 @@ try {
   const landed = await evalJs('location.pathname')
   check('confirm link lands on /newsletter/confirmed', landed === '/newsletter/confirmed', landed)
   check('confirmed page text', /You’re on the list|You're on the list/.test(await text()))
+  // The Starter Kit: the download button on the confirmed page, the PDF itself, and its noindex header.
+  const kitHref = await evalJs(`document.querySelector('main a[href$=".pdf"]')?.getAttribute('href')`)
+  check('confirmed page has the Starter Kit download button', kitHref === '/downloads/whats-fire-starter-kit.pdf', kitHref)
+  const kit = await fetch(base(3107) + '/downloads/whats-fire-starter-kit.pdf')
+  const kitBytes = Buffer.from(await kit.arrayBuffer())
+  check('Starter Kit PDF serves', kit.status === 200 && /application\/pdf/.test(kit.headers.get('content-type') ?? '') && kitBytes.subarray(0, 5).toString() === '%PDF-', `${kit.status} ${kit.headers.get('content-type')} ${kitBytes.length} bytes`)
+  check('Starter Kit PDF is noindex', /noindex/.test(kit.headers.get('x-robots-tag') ?? ''), kit.headers.get('x-robots-tag'))
   await shot('2-confirmed-1440')
   const contact = await api('GET', `/contacts/${encodeURIComponent(TO)}`)
   check('contact created in Resend', contact.status === 200, `wf_source=${JSON.stringify(contact.json?.properties?.wf_source ?? contact.json?.properties)}`)
@@ -131,12 +138,13 @@ try {
   check('contact is in the General segment', (segs.json?.data ?? []).some((s) => s.id === SEG), JSON.stringify(segs.json).slice(0, 150))
 
   // 4. Welcome email, with the unsubscribe link.
-  const welcome = await findEmail(TO, 'You’re on the list')
+  const welcome = await findEmail(TO, 'Your FIRE Starter Kit')
   check('welcome email sent', !!welcome)
   check('welcome email: no em dash', welcome && !/—/.test(welcome.text ?? '') && !/—/.test(welcome.html ?? ''))
   const unsubLink = welcome?.html?.match(/href="([^"]*\/email\/unsubscribe\?t=[^"]+)"/)?.[1]?.replace(/&amp;/g, '&')
   check('welcome email has the unsubscribe link', !!unsubLink)
   check('welcome email links use the site address', /localhost:3107\/start-here/.test(welcome?.html ?? ''))
+  check('welcome email has the Starter Kit download link', (welcome?.html ?? '').includes('href="http://localhost:3107/downloads/whats-fire-starter-kit.pdf"') && (welcome?.text ?? '').includes('http://localhost:3107/downloads/whats-fire-starter-kit.pdf'))
 
   // 5. A second confirm tap must not break anything (already subscribed).
   await go(confirmLink)

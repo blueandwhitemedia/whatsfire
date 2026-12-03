@@ -16,7 +16,7 @@ export type SubscribeResult =
 const EMAIL = /^[^\s@]{1,64}@[^\s@]{1,190}\.[a-z]{2,}$/i
 const SOURCE = /^[a-z0-9/-]{1,80}$/
 const CHECK =
-  'We’ve sent you a link to confirm your signup. Tap it and you’re on the list. If it isn’t in your inbox in a minute or two, look in spam or promotions.'
+  'We’ve sent you a link to confirm your signup. Tap it and your FIRE Starter Kit is on its way. If it isn’t in your inbox in a minute or two, look in spam or promotions.'
 
 // A light brake on repeat requests from one address: 5 in 10 minutes per server instance.
 const hits = new Map<string, number[]>()

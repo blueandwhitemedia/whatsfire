@@ -14,14 +14,16 @@ export default function ConfirmedPage() {
         <p className="section-label-amber mb-3">Confirmed</p>
         <h1 className="font-display text-3xl font-bold text-charcoal mb-4">You&apos;re on the list.</h1>
         <p className="text-lg text-charcoal-600 mb-8">
-          Thanks. A welcome email is on its way, and new guides will follow, at most once a week.
+          Thanks. Your FIRE Starter Kit is ready below, and we&apos;ve emailed you a link to it too. New guides will
+          follow, at most once a week.
         </p>
         <div className="flex flex-col sm:flex-row gap-3">
-          <Link href="/start-here" className="btn-primary">
+          {/* A plain link to the PDF in public/downloads/: it opens in the browser's PDF viewer, where it can be saved. */}
+          <a href="/downloads/whats-fire-starter-kit.pdf" className="btn-primary">
+            Download the Starter Kit (PDF)
+          </a>
+          <Link href="/start-here" className="btn-secondary">
             Start here
-          </Link>
-          <Link href="/fire-number-calculator" className="btn-secondary">
-            FIRE number calculator
           </Link>
         </div>
       </div>

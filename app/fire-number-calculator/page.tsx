@@ -86,8 +86,8 @@ export default function FireNumberCalculatorPage() {
       </section>
 
       <CTABanner
-        headline="Want a step-by-step FIRE roadmap?"
-        subheadline="Get the free FIRE Starter Kit — a plain-English guide to setting up your accounts, calculating your number, and building your plan."
+        headline="Turn your number into a plan"
+        subheadline="Get the free FIRE Starter Kit: how long it takes at your savings rate, which account gets the next dollar, and how to reach your money before 59½."
         ctaText="Get the Free Starter Kit"
         variant="navy"
       />

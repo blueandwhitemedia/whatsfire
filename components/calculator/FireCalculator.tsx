@@ -262,10 +262,10 @@ export default function FireCalculator() {
         {/* CTA */}
         <div className="bg-cream rounded-xl border border-surface-border p-5 text-center">
           <p className="text-sm text-charcoal-600 mb-3">
-            Want a detailed FIRE plan? Get the free Starter Kit.
+            Turn this into a plan with the free FIRE Starter Kit.
           </p>
           <Link href="/start-here#email" className="btn-primary w-full">
-            Get My Free FIRE Plan
+            Get the Free Starter Kit
           </Link>
         </div>
       </div>

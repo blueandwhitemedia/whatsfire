@@ -15,7 +15,7 @@ export default function EmailCapture({
   variant = 'inline',
   source = 'unknown',
   headline = 'Get the free FIRE Starter Kit',
-  description = "What the FIRE number is, the 4% rule explained, the 5 accounts you need, and a savings rate calculator. All in one free guide.",
+  description = 'Your FIRE number, how long it takes at your savings rate, which account gets the next dollar, and seven ways to reach your money before 59½.',
 }: EmailCaptureProps) {
   const [email, setEmail] = useState('')
   const [status, setStatus] = useState<'idle' | 'success' | 'error'>('idle')
@@ -101,7 +101,7 @@ export default function EmailCapture({
             disabled={isPending}
             className="btn-primary shrink-0 py-3.5 disabled:opacity-60"
           >
-            {isPending ? 'Sending...' : 'Get Free Kit'}
+            {isPending ? 'Sending...' : 'Get the Free Kit'}
           </button>
         </div>
         {status === 'error' && (
@@ -159,7 +159,7 @@ export default function EmailCapture({
         'text-xs mt-3',
         variant === 'card' ? 'text-white/40' : 'text-charcoal-400'
       )}>
-        Free. No spam. Unsubscribe any time.
+        Free. You&apos;ll also get new guides by email, at most once a week. Unsubscribe any time.
       </p>
     </div>
   )

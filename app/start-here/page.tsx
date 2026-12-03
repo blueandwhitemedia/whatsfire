@@ -134,7 +134,7 @@ export default function StartHerePage() {
             variant="card"
             source="start-here"
             headline="Get the FIRE Starter Kit"
-            description="Download the free guide: your FIRE number calculated, the 4% rule explained, the 5 accounts you need, and a savings rate tracker. Everything in one place."
+            description="A free guide for people already investing: your FIRE number, your timeline, which account gets the next dollar, the 2026 and 2027 limits, and a one-page plan you can fill in."
           />
         </div>
       </section>
