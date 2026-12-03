@@ -120,7 +120,7 @@ export default function ResourcesPage() {
                 },
                 {
                   title: 'FIRE Starter Kit',
-                  desc: 'Free email guide covering the 4% rule, FIRE number, and 5 accounts to open.',
+                  desc: 'Free guide: your FIRE number, your timeline, where the next dollar goes, and the 2026 and 2027 limits.',
                   href: '/start-here#email',
                   cta: 'Get the Free Guide',
                 },

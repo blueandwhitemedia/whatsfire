@@ -136,7 +136,7 @@ export default async function ArticlePage({ params }: Props) {
             variant="card"
             source={`article-${slug}`}
             headline="Get the free FIRE Starter Kit"
-            description="Subscribe for the FIRE Starter Kit — your FIRE number formula, the 4% rule, and the 5 accounts every FIRE investor needs."
+            description="Your FIRE number, how long it takes at your savings rate, which account gets the next dollar, and seven ways to reach your money before 59½."
           />
         </div>
       </section>
