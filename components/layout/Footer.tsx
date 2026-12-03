@@ -59,7 +59,7 @@ export default function Footer() {
               Plain-English guides to financial independence and early retirement, for every income level.
             </p>
             <p className="mt-4 text-xs text-white/40">
-              © {new Date().getFullYear()} What&apos;s FIRE. All rights reserved.
+              © {new Date().getFullYear()} Blue and White Media Inc. What&apos;s FIRE? is owned and operated by Blue and White Media Inc.
             </p>
           </div>
 

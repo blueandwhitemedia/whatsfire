@@ -10,6 +10,9 @@ export function formatDate(dateString: string): string {
     year: 'numeric',
     month: 'long',
     day: 'numeric',
+    // Front matter dates are YYYY-MM-DD, which JavaScript reads as UTC midnight; without this they show a day
+    // early anywhere west of UTC.
+    timeZone: 'UTC',
   })
 }
 
