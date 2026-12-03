@@ -18,9 +18,9 @@ export default function ArticleCard({ post, variant = 'default' }: ArticleCardPr
         <span className="text-xl flex-shrink-0 mt-0.5">{emoji}</span>
         <div>
           <p className="text-xs text-forest-600 font-medium mb-1">{categoryLabel}</p>
-          <h4 className="font-display font-semibold text-charcoal text-sm leading-snug group-hover:text-navy transition-colors">
+          <h3 className="font-display font-semibold text-charcoal text-sm leading-snug group-hover:text-navy transition-colors">
             {post.title}
-          </h4>
+          </h3>
           <p className="text-xs text-charcoal-400 mt-1">{formatDate(post.date)}</p>
         </div>
       </Link>

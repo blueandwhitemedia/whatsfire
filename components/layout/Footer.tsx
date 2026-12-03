@@ -65,9 +65,9 @@ export default function Footer() {
 
           {/* Topics */}
           <div>
-            <h4 className="text-xs font-semibold tracking-[0.15em] uppercase text-amber-500 mb-4">
+            <h2 className="text-xs font-semibold tracking-[0.15em] uppercase text-amber-500 mb-4">
               Topics
-            </h4>
+            </h2>
             <ul className="space-y-2">
               {CONTENT_LINKS.map((link) => (
                 <li key={link.href}>
@@ -84,9 +84,9 @@ export default function Footer() {
 
           {/* Tools */}
           <div>
-            <h4 className="text-xs font-semibold tracking-[0.15em] uppercase text-amber-500 mb-4">
+            <h2 className="text-xs font-semibold tracking-[0.15em] uppercase text-amber-500 mb-4">
               Tools & Guides
-            </h4>
+            </h2>
             <ul className="space-y-2">
               {TOOLS_LINKS.map((link) => (
                 <li key={link.href}>
@@ -103,9 +103,9 @@ export default function Footer() {
 
           {/* Legal */}
           <div>
-            <h4 className="text-xs font-semibold tracking-[0.15em] uppercase text-amber-500 mb-4">
+            <h2 className="text-xs font-semibold tracking-[0.15em] uppercase text-amber-500 mb-4">
               Company
-            </h4>
+            </h2>
             <ul className="space-y-2">
               {LEGAL_LINKS.map((link) => (
                 <li key={link.href}>
