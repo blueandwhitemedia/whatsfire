@@ -18,18 +18,18 @@ export default function PrivacyPage() {
           <h2>Information we collect</h2>
           <p>We collect information in the following ways:</p>
           <ul>
-            <li><strong>Email address:</strong> When you subscribe to our newsletter or download the FIRE Starter Kit.</li>
+            <li><strong>Email address:</strong> When you sign up for our newsletter. We send a confirmation email to the address you enter, and we only keep your address once you tap the link in it.</li>
             <li><strong>Analytics:</strong> We use privacy-friendly analytics (Plausible) to understand aggregate site traffic. No personally identifiable information is collected by our analytics provider.</li>
             <li><strong>Cookies:</strong> We use cookies only as required for site functionality.</li>
           </ul>
           <h2>How we use your information</h2>
           <ul>
-            <li>To send the FIRE Starter Kit and subsequent educational emails (you can unsubscribe at any time)</li>
+            <li>To send the newsletter, our newest guides at most once a week (you can unsubscribe at any time with the link in every email)</li>
             <li>To improve site content based on aggregate analytics</li>
           </ul>
           <h2>Third parties</h2>
           <p>
-            We use ConvertKit or Beehiiv to manage our email list. We do not sell your personal information to third parties.
+            Our email provider, Resend, stores your address and sends our emails for us. We do not sell your personal information to third parties.
           </p>
           <h2>Your rights</h2>
           <p>

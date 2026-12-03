@@ -1,88 +1,49 @@
 'use server'
 
-import { z } from 'zod'
+import { headers } from 'next/headers'
+import { confirmEmail } from '@/lib/email/messages.mjs'
+import { confirmUrl, sendEmail } from '@/lib/email/server'
+import { newsletterOpen } from '@/lib/newsletter'
 
-const subscribeSchema = z.object({
-  email: z.string().email('Please enter a valid email address'),
-  firstName: z.string().optional(),
-  source: z.string().optional(),
-})
+// Newsletter signup, step one (#40.91). Nothing is stored here: the person gets a confirmation email, and their
+// address only reaches Resend when they tap its link (app/api/newsletter/confirm). This replaced the GoHighLevel
+// version, which dropped every signup after that account was canceled while still saying "check your inbox".
 
 export type SubscribeResult =
   | { success: true; message: string }
   | { success: false; error: string }
 
-export async function subscribeToList(
-  formData: FormData
-): Promise<SubscribeResult> {
-  const parsed = subscribeSchema.safeParse({
-    email: formData.get('email'),
-    firstName: formData.get('firstName'),
-    source: formData.get('source'),
-  })
+const EMAIL = /^[^\s@]{1,64}@[^\s@]{1,190}\.[a-z]{2,}$/i
+const SOURCE = /^[a-z0-9/-]{1,80}$/
+const CHECK =
+  'We’ve sent you a link to confirm your signup. Tap it and you’re on the list. If it isn’t in your inbox in a minute or two, look in spam or promotions.'
 
-  if (!parsed.success) {
-    return { success: false, error: parsed.error.errors[0]?.message ?? 'Invalid input' }
+// A light brake on repeat requests from one address: 5 in 10 minutes per server instance.
+const hits = new Map<string, number[]>()
+function tooMany(ip: string) {
+  const now = Date.now()
+  const recent = (hits.get(ip) ?? []).filter((t) => now - t < 10 * 60 * 1000)
+  recent.push(now)
+  hits.set(ip, recent)
+  if (hits.size > 5000) hits.clear()
+  return recent.length > 5
+}
+
+export async function subscribeToList(formData: FormData): Promise<SubscribeResult> {
+  const email = String(formData.get('email') ?? '').trim()
+
+  // Bots: a hidden field people never fill in, and a form sent faster than a person could. They get the same answer
+  // as a real signup, so they learn nothing, but no email goes out.
+  if (formData.get('website') || Date.now() - Number(formData.get('startedAt')) < 2500) {
+    return { success: true, message: CHECK }
   }
+  const ip = (await headers()).get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown'
+  if (tooMany(ip)) return { success: false, error: 'Too many tries. Please wait a few minutes and try again.' }
+  if (!EMAIL.test(email)) return { success: false, error: 'Please enter a valid email address.' }
+  if (!newsletterOpen()) return { success: false, error: 'Email signups aren’t open yet. Please check back soon.' }
 
-  const { email, firstName, source } = parsed.data
-
-  const apiKey = process.env.GHL_API_KEY
-  const locationId = process.env.GHL_LOCATION_WHATSFIRE ?? process.env.GHL_LOCATION_ID
-
-  if (!apiKey || !locationId) {
-    // Dev mode: log and return success so the UI works locally
-    console.info('[subscribe] Dev mode — would add GHL contact:', email)
-    return {
-      success: true,
-      message: "You're on the list! Check your inbox for the FIRE Starter Kit.",
-    }
-  }
-
-  try {
-    // Build name parts
-    const nameParts = (firstName ?? '').trim().split(' ')
-    const first = nameParts[0] ?? ''
-    const last = nameParts.slice(1).join(' ')
-
-    const payload = {
-      locationId,
-      email,
-      firstName: first,
-      lastName: last,
-      tags: ['whatsfire-subscriber', 'fire-starter-kit', source ?? 'website'].filter(Boolean),
-      source: 'whatsfire.com',
-    }
-
-    const res = await fetch('https://services.leadconnectorhq.com/contacts/', {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        'Content-Type': 'application/json',
-        Version: '2021-07-28',
-      },
-      body: JSON.stringify(payload),
-    })
-
-    if (!res.ok) {
-      const body = await res.text()
-      // If contact already exists, GHL returns 400 — treat as success
-      if (res.status === 400 && body.includes('already exists')) {
-        return {
-          success: true,
-          message: "You're already on the list! Check your inbox for the FIRE Starter Kit.",
-        }
-      }
-      console.error('[subscribe] GHL error:', res.status, body)
-      return { success: false, error: 'Something went wrong. Please try again.' }
-    }
-
-    return {
-      success: true,
-      message: "You're on the list! Check your inbox for the FIRE Starter Kit.",
-    }
-  } catch (err) {
-    console.error('[subscribe] Network error:', err)
-    return { success: false, error: 'Something went wrong. Please try again.' }
-  }
+  const raw = String(formData.get('source') ?? '')
+  const source = SOURCE.test(raw) ? raw : 'website'
+  const sent = await sendEmail(email, confirmEmail({ confirmUrl: confirmUrl(email, source) }))
+  return sent ? { success: true, message: CHECK } : { success: false, error: 'Something went wrong. Please try again.' }
 }
