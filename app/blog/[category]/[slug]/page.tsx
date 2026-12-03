@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { MDXRemote } from 'next-mdx-remote/rsc'
+import AffiliateLink from '@/components/mdx/AffiliateLink'
 import { getPost, getAllPostSlugs, getPostsByCategory } from '@/lib/posts'
 import { formatDate, CATEGORY_LABELS, CATEGORY_EMOJIS } from '@/lib/utils'
 import AuthorBio from '@/components/blog/AuthorBio'
@@ -104,7 +105,7 @@ export default async function ArticlePage({ params }: Props) {
           <Disclosure variant="article" />
 
           <div className="prose-fire mt-6">
-            <MDXRemote source={post.content} />
+            <MDXRemote source={post.content} components={{ AffiliateLink }} />
           </div>
 
           {/* Tags */}
