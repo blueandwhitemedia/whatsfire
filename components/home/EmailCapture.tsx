@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useTransition } from 'react'
+import { useEffect, useRef, useState, useTransition } from 'react'
 import { subscribeToList } from '@/app/actions/subscribe'
 import { cn } from '@/lib/utils'
 
@@ -21,12 +21,20 @@ export default function EmailCapture({
   const [status, setStatus] = useState<'idle' | 'success' | 'error'>('idle')
   const [message, setMessage] = useState('')
   const [isPending, startTransition] = useTransition()
+  // Bot checks (app/actions/subscribe.ts): a hidden field people never fill in, and when the form appeared.
+  const trap = useRef<HTMLInputElement>(null)
+  const startedAt = useRef(0)
+  useEffect(() => {
+    startedAt.current = Date.now()
+  }, [])
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
     const formData = new FormData()
     formData.set('email', email)
     formData.set('source', source)
+    formData.set('website', trap.current?.value ?? '')
+    formData.set('startedAt', String(startedAt.current))
 
     startTransition(async () => {
       const result = await subscribeToList(formData)
@@ -41,18 +49,27 @@ export default function EmailCapture({
     })
   }
 
+  // Hidden from people (off screen, skipped by keyboard and screen readers); bots that fill every field give themselves away.
+  const honeypot = (
+    <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+      <label>
+        Website
+        <input ref={trap} type="text" name="website" tabIndex={-1} autoComplete="off" defaultValue="" />
+      </label>
+    </div>
+  )
+
   if (status === 'success') {
     return (
       <div className={cn(
         'rounded-xl p-6 text-center',
         variant === 'hero' ? 'bg-white/10 border border-white/20' : 'bg-forest-50 border border-forest-100'
       )}>
-        <p className="text-2xl mb-2">🎉</p>
         <p className={cn(
           'font-display font-bold text-lg',
           variant === 'hero' ? 'text-white' : 'text-charcoal'
         )}>
-          You&apos;re in!
+          Check your email
         </p>
         <p className={cn(
           'text-sm mt-1',
@@ -67,25 +84,28 @@ export default function EmailCapture({
   // Hero variant — compact inline form
   if (variant === 'hero') {
     return (
-      <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3 max-w-xl">
-        <input
-          type="email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          placeholder="Enter your email address"
-          required
-          disabled={isPending}
-          className="flex-1 px-5 py-3.5 bg-white/10 border border-white/20 rounded-lg text-white placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent text-sm transition-all"
-        />
-        <button
-          type="submit"
-          disabled={isPending}
-          className="btn-primary shrink-0 py-3.5 disabled:opacity-60"
-        >
-          {isPending ? 'Sending...' : 'Get Free Kit'}
-        </button>
+      <form onSubmit={handleSubmit} className="max-w-xl">
+        {honeypot}
+        <div className="flex flex-col sm:flex-row gap-3">
+          <input
+            type="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="Enter your email address"
+            required
+            disabled={isPending}
+            className="flex-1 px-5 py-3.5 bg-white/10 border border-white/20 rounded-lg text-white placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent text-sm transition-all"
+          />
+          <button
+            type="submit"
+            disabled={isPending}
+            className="btn-primary shrink-0 py-3.5 disabled:opacity-60"
+          >
+            {isPending ? 'Sending...' : 'Get Free Kit'}
+          </button>
+        </div>
         {status === 'error' && (
-          <p className="text-red-400 text-xs mt-2 sm:hidden">{message}</p>
+          <p role="alert" className="text-red-300 text-sm mt-3">{message}</p>
         )}
       </form>
     )
@@ -111,6 +131,7 @@ export default function EmailCapture({
         {description}
       </p>
       <form onSubmit={handleSubmit} className="flex flex-col gap-3">
+        {honeypot}
         <input
           type="email"
           value={email}
@@ -131,7 +152,7 @@ export default function EmailCapture({
           {isPending ? 'Sending...' : 'Send Me the Starter Kit'}
         </button>
         {status === 'error' && (
-          <p className="text-red-400 text-xs">{message}</p>
+          <p role="alert" className={cn('text-sm', variant === 'card' ? 'text-red-300' : 'text-red-600')}>{message}</p>
         )}
       </form>
       <p className={cn(
