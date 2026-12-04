@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
-import { MDXRemote } from 'next-mdx-remote/rsc'
+import { compileMDX } from 'next-mdx-remote/rsc'
 import remarkGfm from 'remark-gfm'
 import AffiliateLink from '@/components/mdx/AffiliateLink'
 import { getPost, getAllPostSlugs, getPostsByCategory } from '@/lib/posts'
@@ -11,7 +11,10 @@ import AuthorBio from '@/components/blog/AuthorBio'
 import Disclosure from '@/components/shared/Disclosure'
 import ArticleCard from '@/components/blog/ArticleCard'
 import EmailCapture from '@/components/home/EmailCapture'
+import TableOfContents from '@/components/blog/TableOfContents'
 import { AUTHOR, authorJsonLd } from '@/lib/author'
+import { rehypeHeadingIds, type TocItem } from '@/lib/toc'
+import { SITE, SITE_NAME, SHARE_IMAGE, breadcrumbJsonLd, jsonLdHtml } from '@/lib/schema'
 
 interface Props {
   params: Promise<{ category: string; slug: string }>
@@ -27,8 +30,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: post.description,
     keywords: post.tags,
     authors: [{ name: AUTHOR.name, url: AUTHOR.path }],
+    // A page's openGraph replaces the layout's whole openGraph block, so the site name, locale and image are repeated.
     openGraph: {
       type: 'article',
+      title: post.title,
+      description: post.description,
+      url: `/blog/${category}/${slug}`,
+      siteName: SITE_NAME,
+      locale: 'en_US',
+      images: [SHARE_IMAGE],
       publishedTime: post.date,
       modifiedTime: post.updated ?? post.date,
       authors: [AUTHOR.name],
@@ -51,28 +61,51 @@ export default async function ArticlePage({ params }: Props) {
     .slice(0, 3)
 
   const categoryLabel = CATEGORY_LABELS[category] ?? category
+  const path = `/blog/${category}/${slug}`
+
+  // Compiled here rather than with <MDXRemote> so the table of contents is known before the page renders.
+  const toc: TocItem[] = []
+  const { content } = await compileMDX({
+    source: post.content,
+    components: { AffiliateLink },
+    options: {
+      // remark-gfm turns Markdown tables (| a | b |) into real tables; without it they print as raw text.
+      mdxOptions: { remarkPlugins: [remarkGfm], rehypePlugins: [rehypeHeadingIds(toc)] },
+    },
+  })
 
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Article',
+    '@id': `${SITE}${path}#article`,
+    mainEntityOfPage: `${SITE}${path}`,
     headline: post.title,
     description: post.description,
+    image: [SHARE_IMAGE.url],
     datePublished: post.date,
     dateModified: post.updated ?? post.date,
+    inLanguage: 'en-US',
+    articleSection: categoryLabel,
+    keywords: post.tags.join(', '),
     author: authorJsonLd,
     publisher: {
       '@type': 'Organization',
-      name: "What's FIRE?",
-      url: 'https://whatsfire.com',
+      '@id': `${SITE}/#organization`,
+      name: SITE_NAME,
+      url: SITE,
+      logo: { '@type': 'ImageObject', url: `${SITE}/apple-icon.png`, width: 180, height: 180 },
     },
   }
+  const breadcrumbs = breadcrumbJsonLd([
+    ['Blog', '/blog'],
+    [categoryLabel, `/blog/${category}`],
+    [post.title, path],
+  ])
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(jsonLd)} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(breadcrumbs)} />
 
       {/* Article hero */}
       <section className="bg-navy py-16">
@@ -125,14 +158,9 @@ export default async function ArticlePage({ params }: Props) {
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <Disclosure variant="article" />
 
-          <div className="prose-fire mt-6">
-            {/* remark-gfm turns Markdown tables (| a | b |) into real tables; without it they print as raw text. */}
-            <MDXRemote
-              source={post.content}
-              components={{ AffiliateLink }}
-              options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }}
-            />
-          </div>
+          <TableOfContents items={toc} />
+
+          <div className="prose-fire mt-8">{content}</div>
 
           {/* Tags */}
           {post.tags.length > 0 && (

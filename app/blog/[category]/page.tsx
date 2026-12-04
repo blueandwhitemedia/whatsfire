@@ -6,6 +6,7 @@ import { CATEGORY_LABELS, CATEGORY_DESCRIPTIONS } from '@/lib/utils'
 import { CategoryIcon } from '@/components/icons/SiteIcon'
 import CTABanner from '@/components/shared/CTABanner'
 import Link from 'next/link'
+import { breadcrumbJsonLd, jsonLdHtml } from '@/lib/schema'
 
 const VALID_CATEGORIES = [
   'fire-basics', 'investing', 'saving', 'retirement',
@@ -22,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!label) return {}
 
   return {
-    title: `${label} — FIRE Guides & Articles`,
+    title: `${label}: FIRE Guides and Articles`,
     description: CATEGORY_DESCRIPTIONS[category],
   }
 }
@@ -42,6 +43,10 @@ export default async function CategoryPage({ params }: Props) {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={jsonLdHtml(breadcrumbJsonLd([['Blog', '/blog'], [label, `/blog/${category}`]]))}
+      />
       <section className="bg-navy py-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <Link

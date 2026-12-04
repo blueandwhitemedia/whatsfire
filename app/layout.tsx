@@ -3,6 +3,7 @@ import { Inter, Lora } from 'next/font/google'
 import './globals.css'
 import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
+import { siteJsonLd, jsonLdHtml } from '@/lib/schema'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -38,12 +39,17 @@ export const metadata: Metadata = {
     type: 'website',
     siteName: "What's FIRE?",
     locale: 'en_US',
+    url: './',
   },
   twitter: {
     card: 'summary_large_image',
   },
   // Indexed only once SITE_INDEXABLE is "true" (set in Vercel production at launch); previews stay out of Google.
-  robots: process.env.SITE_INDEXABLE === 'true' ? { index: true, follow: true } : { index: false, follow: false },
+  // max-image-preview:large lets Google show big images, which Discover needs (#40.121).
+  robots:
+    process.env.SITE_INDEXABLE === 'true'
+      ? { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1, 'max-video-preview': -1 }
+      : { index: false, follow: false },
 }
 
 export default function RootLayout({
@@ -54,6 +60,8 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${lora.variable}`}>
       <body>
+        {/* Organization and WebSite structured data, on every page (#40.64). */}
+        <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(siteJsonLd)} />
         <Header />
         <main>{children}</main>
         <Footer />
