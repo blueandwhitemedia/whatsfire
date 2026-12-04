@@ -20,7 +20,6 @@ export default function Hero() {
         <div className="max-w-3xl">
           {/* Label */}
           <div className="inline-flex items-center gap-2 bg-amber-500/15 border border-amber-500/30 rounded-full px-4 py-1.5 mb-6">
-            <span className="text-amber-500 text-sm">🔥</span>
             <span className="text-amber-400 text-xs font-semibold tracking-wider uppercase">
               Financial Independence · Retire Early
             </span>
