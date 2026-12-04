@@ -77,6 +77,11 @@
       prose-code:text-forest-700 prose-code:bg-forest-50 prose-code:rounded prose-code:px-1;
   }
 
+  /* Table of contents links land below the sticky header, not under it. */
+  .prose-fire :is(h2, h3)[id] {
+    scroll-margin-top: 5.5rem;
+  }
+
   /* ── Affiliate disclosure ───────────────────────── */
   .disclosure-banner {
     @apply bg-amber-50 border border-amber-100 rounded-lg px-4 py-3 text-xs text-charcoal-600 leading-relaxed;
