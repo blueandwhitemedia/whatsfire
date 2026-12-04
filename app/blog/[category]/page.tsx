@@ -2,7 +2,8 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { getPostsByCategory } from '@/lib/posts'
 import ArticleCard from '@/components/blog/ArticleCard'
-import { CATEGORY_LABELS, CATEGORY_DESCRIPTIONS, CATEGORY_EMOJIS } from '@/lib/utils'
+import { CATEGORY_LABELS, CATEGORY_DESCRIPTIONS } from '@/lib/utils'
+import { CategoryIcon } from '@/components/icons/SiteIcon'
 import CTABanner from '@/components/shared/CTABanner'
 import Link from 'next/link'
 
@@ -38,7 +39,6 @@ export default async function CategoryPage({ params }: Props) {
   const posts = getPostsByCategory(category)
   const label = CATEGORY_LABELS[category]
   const description = CATEGORY_DESCRIPTIONS[category]
-  const emoji = CATEGORY_EMOJIS[category]
 
   return (
     <>
@@ -54,8 +54,8 @@ export default async function CategoryPage({ params }: Props) {
             All Articles
           </Link>
           <div className="flex items-center gap-4 mb-4">
-            <div className="w-14 h-14 bg-amber-500/20 rounded-2xl flex items-center justify-center text-3xl">
-              {emoji}
+            <div className="w-14 h-14 bg-amber-500/20 rounded-2xl flex items-center justify-center text-white">
+              <CategoryIcon category={category} className="w-8 h-8" />
             </div>
             <div>
               <p className="section-label-amber">Topic</p>
@@ -70,7 +70,7 @@ export default async function CategoryPage({ params }: Props) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {posts.length === 0 ? (
             <div className="text-center py-20">
-              <p className="text-4xl mb-4">{emoji}</p>
+              <CategoryIcon category={category} className="w-12 h-12 mx-auto mb-4 text-navy" />
               <h2 className="font-display text-2xl font-bold text-charcoal mb-2">
                 {label} articles coming soon
               </h2>

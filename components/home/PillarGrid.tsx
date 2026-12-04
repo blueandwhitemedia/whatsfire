@@ -1,5 +1,6 @@
 import Link from 'next/link'
-import { CATEGORY_LABELS, CATEGORY_DESCRIPTIONS, CATEGORY_EMOJIS } from '@/lib/utils'
+import { CATEGORY_LABELS, CATEGORY_DESCRIPTIONS } from '@/lib/utils'
+import { CategoryIcon } from '@/components/icons/SiteIcon'
 
 const CATEGORIES = [
   'fire-basics',
@@ -36,8 +37,8 @@ export default function PillarGrid() {
               className="group card hover:border-amber-500/40 hover:shadow-lg"
             >
               <div className="flex items-start gap-4">
-                <div className="flex-shrink-0 w-11 h-11 bg-amber-50 rounded-xl flex items-center justify-center text-2xl group-hover:bg-amber-100 transition-colors">
-                  {CATEGORY_EMOJIS[category]}
+                <div className="flex-shrink-0 w-11 h-11 bg-amber-50 rounded-xl flex items-center justify-center text-navy group-hover:bg-amber-100 transition-colors">
+                  <CategoryIcon category={category} className="w-7 h-7" />
                 </div>
                 <div className="min-w-0">
                   <h3 className="font-display font-semibold text-charcoal text-base group-hover:text-navy transition-colors">

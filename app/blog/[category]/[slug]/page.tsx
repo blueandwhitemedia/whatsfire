@@ -5,7 +5,8 @@ import { MDXRemote } from 'next-mdx-remote/rsc'
 import remarkGfm from 'remark-gfm'
 import AffiliateLink from '@/components/mdx/AffiliateLink'
 import { getPost, getAllPostSlugs, getPostsByCategory } from '@/lib/posts'
-import { formatDate, CATEGORY_LABELS, CATEGORY_EMOJIS } from '@/lib/utils'
+import { formatDate, CATEGORY_LABELS } from '@/lib/utils'
+import { CategoryIcon } from '@/components/icons/SiteIcon'
 import AuthorBio from '@/components/blog/AuthorBio'
 import Disclosure from '@/components/shared/Disclosure'
 import ArticleCard from '@/components/blog/ArticleCard'
@@ -50,7 +51,6 @@ export default async function ArticlePage({ params }: Props) {
     .slice(0, 3)
 
   const categoryLabel = CATEGORY_LABELS[category] ?? category
-  const emoji = CATEGORY_EMOJIS[category] ?? '📄'
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -81,8 +81,8 @@ export default async function ArticlePage({ params }: Props) {
           <nav className="flex items-center gap-2 text-sm text-white/50 mb-6">
             <Link href="/blog" className="hover:text-white transition-colors">Blog</Link>
             <span>/</span>
-            <Link href={`/blog/${category}`} className="hover:text-white transition-colors flex items-center gap-1">
-              <span>{emoji}</span> {categoryLabel}
+            <Link href={`/blog/${category}`} className="hover:text-white transition-colors flex items-center gap-1.5">
+              <CategoryIcon category={category} className="w-4 h-4" /> {categoryLabel}
             </Link>
           </nav>
 

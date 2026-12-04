@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { AffiliateLink } from '@/lib/affiliates'
+import SiteIcon from '@/components/icons/SiteIcon'
 
 interface AffiliateCTAProps {
   affiliate: AffiliateLink
@@ -51,7 +52,7 @@ export default function AffiliateCTA({ affiliate, variant = 'card' }: AffiliateC
     <div className="bg-navy rounded-xl p-6 my-8 not-prose">
       <div className="flex items-start gap-4">
         <div className="flex-shrink-0 w-10 h-10 bg-amber-500/20 rounded-lg flex items-center justify-center">
-          <span className="text-amber-400 text-lg">⭐</span>
+          <SiteIcon name="star" className="w-6 h-6 text-white" />
         </div>
         <div className="flex-1">
           <p className="text-xs font-semibold tracking-wider uppercase text-amber-400 mb-1">

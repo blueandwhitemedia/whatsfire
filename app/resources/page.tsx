@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { getFeaturedAffiliates, getAffiliatesByCategory } from '@/lib/affiliates'
 import Disclosure from '@/components/shared/Disclosure'
 import CTABanner from '@/components/shared/CTABanner'
+import SiteIcon from '@/components/icons/SiteIcon'
 
 export const metadata: Metadata = {
   title: 'Best FIRE Tools and Resources for Financial Independence',
@@ -35,8 +36,9 @@ export default function ResourcesPage() {
 
           {/* Featured tools */}
           <div className="mt-10">
-            <h2 className="font-display text-2xl font-bold text-charcoal mb-6">
-              🌟 Top FIRE Tools
+            <h2 className="font-display text-2xl font-bold text-charcoal mb-6 flex items-center gap-2.5">
+              <SiteIcon name="star" className="w-7 h-7 flex-shrink-0 text-navy" />
+              Top FIRE Tools
             </h2>
             <div className="grid grid-cols-1 gap-6">
               {featured.map((affiliate) => (
@@ -81,8 +83,9 @@ export default function ResourcesPage() {
           {/* Budgeting tools */}
           {budgetingTools.length > 0 && (
             <div className="mt-12">
-              <h2 className="font-display text-2xl font-bold text-charcoal mb-6">
-                💰 Budgeting Apps
+              <h2 className="font-display text-2xl font-bold text-charcoal mb-6 flex items-center gap-2.5">
+                <SiteIcon name="budget" className="w-7 h-7 flex-shrink-0 text-navy" />
+                Budgeting Apps
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 {budgetingTools.map((affiliate) => (
@@ -107,8 +110,9 @@ export default function ResourcesPage() {
 
           {/* Free tools */}
           <div className="mt-12">
-            <h2 className="font-display text-2xl font-bold text-charcoal mb-6">
-              🆓 Free FIRE Tools on This Site
+            <h2 className="font-display text-2xl font-bold text-charcoal mb-6 flex items-center gap-2.5">
+              <SiteIcon name="calculator" className="w-7 h-7 flex-shrink-0 text-navy" />
+              Free FIRE Tools on This Site
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {[

@@ -1,7 +1,8 @@
 import type { Metadata } from 'next'
 import { getAllPosts } from '@/lib/posts'
 import ArticleCard from '@/components/blog/ArticleCard'
-import { CATEGORY_LABELS, CATEGORY_EMOJIS } from '@/lib/utils'
+import { CATEGORY_LABELS } from '@/lib/utils'
+import SiteIcon, { CategoryIcon } from '@/components/icons/SiteIcon'
 import Link from 'next/link'
 
 export const metadata: Metadata = {
@@ -46,9 +47,10 @@ export default function BlogIndexPage() {
               <Link
                 key={cat}
                 href={`/blog/${cat}`}
-                className="flex-shrink-0 px-4 py-1.5 rounded-full text-sm font-medium text-charcoal-600 hover:bg-cream hover:text-navy transition-colors whitespace-nowrap"
+                className="flex-shrink-0 inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-sm font-medium text-charcoal-600 hover:bg-cream hover:text-navy transition-colors whitespace-nowrap"
               >
-                {CATEGORY_EMOJIS[cat]} {CATEGORY_LABELS[cat]}
+                <CategoryIcon category={cat} className="w-4 h-4" />
+                {CATEGORY_LABELS[cat]}
               </Link>
             ))}
           </div>
@@ -59,7 +61,7 @@ export default function BlogIndexPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {posts.length === 0 ? (
             <div className="text-center py-20">
-              <p className="text-4xl mb-4">📝</p>
+              <SiteIcon name="article" className="w-12 h-12 mx-auto mb-4 text-navy" />
               <h2 className="font-display text-2xl font-bold text-charcoal mb-2">Articles coming soon</h2>
               <p className="text-charcoal-600 mb-6">
                 We&apos;re working on in-depth guides across all FIRE topics.

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import EmailCapture from '@/components/home/EmailCapture'
+import SiteIcon from '@/components/icons/SiteIcon'
 
 export const metadata: Metadata = {
   title: "Start Here — Your FIRE Beginner's Guide",
@@ -111,13 +112,13 @@ export default function StartHerePage() {
             </h2>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            {[
-              { type: 'LeanFIRE', spending: 'Under $40K/year', icon: '🌿', desc: 'Minimalist lifestyle. Frugal by choice. Typically requires a smaller portfolio.' },
-              { type: 'FIRE', spending: '$40K–$80K/year', icon: '🔥', desc: 'The classic version. Comfortable lifestyle, moderate spending, achievable for most.' },
-              { type: 'FatFIRE', spending: '$80K+/year', icon: '💎', desc: "Retire with abundance. Higher income required but doesn't mean extreme sacrifice." },
-            ].map((item) => (
+            {([
+              { type: 'LeanFIRE', spending: 'Under $40K/year', icon: 'lean-fire', desc: 'Minimalist lifestyle. Frugal by choice. Typically requires a smaller portfolio.' },
+              { type: 'FIRE', spending: '$40K–$80K/year', icon: 'fire', desc: 'The classic version. Comfortable lifestyle, moderate spending, achievable for most.' },
+              { type: 'FatFIRE', spending: '$80K+/year', icon: 'fat-fire', desc: "Retire with abundance. Higher income required but doesn't mean extreme sacrifice." },
+            ] as const).map((item) => (
               <div key={item.type} className="card text-center">
-                <div className="text-3xl mb-3">{item.icon}</div>
+                <SiteIcon name={item.icon} className="w-12 h-12 mx-auto mb-3 text-navy" />
                 <h3 className="font-display font-bold text-charcoal text-lg mb-1">{item.type}</h3>
                 <p className="text-amber-600 text-sm font-semibold mb-3">{item.spending}</p>
                 <p className="text-charcoal-600 text-sm leading-relaxed">{item.desc}</p>

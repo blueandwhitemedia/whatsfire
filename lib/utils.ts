@@ -46,13 +46,4 @@ export const CATEGORY_DESCRIPTIONS: Record<string, string> = {
   'side-hustle': 'Freelancing, passive income, and building additional revenue streams.',
 }
 
-export const CATEGORY_EMOJIS: Record<string, string> = {
-  'fire-basics': '🔥',
-  'investing': '📈',
-  'saving': '💰',
-  'retirement': '🏖️',
-  'tax-strategy': '🧾',
-  'healthcare': '❤️',
-  'debt': '💳',
-  'side-hustle': '💼',
-}
+// Topic icons are drawn, not emoji: components/icons/SiteIcon.tsx (CategoryIcon).

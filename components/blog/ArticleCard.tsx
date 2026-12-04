@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { PostMeta } from '@/lib/posts'
-import { formatDate, CATEGORY_LABELS, CATEGORY_EMOJIS } from '@/lib/utils'
+import { formatDate, CATEGORY_LABELS } from '@/lib/utils'
+import { CategoryIcon } from '@/components/icons/SiteIcon'
 
 interface ArticleCardProps {
   post: PostMeta
@@ -10,12 +11,11 @@ interface ArticleCardProps {
 export default function ArticleCard({ post, variant = 'default' }: ArticleCardProps) {
   const href = `/blog/${post.category}/${post.slug}`
   const categoryLabel = CATEGORY_LABELS[post.category] ?? post.category
-  const emoji = CATEGORY_EMOJIS[post.category] ?? '📄'
 
   if (variant === 'compact') {
     return (
       <Link href={href} className="group flex items-start gap-3 py-4 border-b border-surface-border last:border-0">
-        <span className="text-xl flex-shrink-0 mt-0.5">{emoji}</span>
+        <CategoryIcon category={post.category} className="w-5 h-5 flex-shrink-0 mt-0.5 text-navy" />
         <div>
           <p className="text-xs text-forest-600 font-medium mb-1">{categoryLabel}</p>
           <h3 className="font-display font-semibold text-charcoal text-sm leading-snug group-hover:text-navy transition-colors">
@@ -34,7 +34,7 @@ export default function ArticleCard({ post, variant = 'default' }: ArticleCardPr
         <div className="h-1 bg-gradient-to-r from-amber-400 to-amber-600" />
         <div className="p-8">
           <div className="flex items-center gap-2 mb-4">
-            <span className="text-2xl">{emoji}</span>
+            <CategoryIcon category={post.category} className="w-6 h-6 text-navy" />
             <span className="section-label">{categoryLabel}</span>
           </div>
           <h3 className="font-display text-xl font-bold text-charcoal leading-snug group-hover:text-navy transition-colors mb-3">
@@ -65,7 +65,7 @@ export default function ArticleCard({ post, variant = 'default' }: ArticleCardPr
   return (
     <Link href={href} className="group block card hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300">
       <div className="flex items-center gap-2 mb-3">
-        <span className="text-lg">{emoji}</span>
+        <CategoryIcon category={post.category} className="w-5 h-5 text-navy" />
         <span className="section-label">{categoryLabel}</span>
       </div>
       <h3 className="font-display font-bold text-charcoal text-lg leading-snug mb-2 group-hover:text-navy transition-colors line-clamp-2">
