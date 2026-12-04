@@ -28,6 +28,7 @@ export function GET() {
     '## Tools',
     '',
     `- [FIRE Number Calculator](${SITE}/fire-number-calculator): how much you need invested to cover your spending`,
+    `- [FIRE Number Table](${SITE}/fire-number-table): what $500,000 to $10 million supports at 3.25% to 4.5%, and the portfolio needed for $20,000 to $250,000 a year`,
     '',
     '## About the site',
     '',
