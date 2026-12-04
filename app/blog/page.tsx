@@ -1,20 +1,15 @@
 import type { Metadata } from 'next'
 import { getAllPosts } from '@/lib/posts'
 import ArticleCard from '@/components/blog/ArticleCard'
-import { CATEGORY_LABELS } from '@/lib/utils'
+import { CATEGORIES, CATEGORY_LABELS } from '@/lib/utils'
 import SiteIcon, { CategoryIcon } from '@/components/icons/SiteIcon'
 import Link from 'next/link'
 
 export const metadata: Metadata = {
-  title: "Blog — Financial Independence & FIRE Articles",
+  title: 'Blog: Financial Independence and FIRE Articles',
   description:
     'In-depth guides on FIRE, investing, saving, tax strategy, and early retirement. Browse all articles from What\'s FIRE?',
 }
-
-const CATEGORIES = [
-  'fire-basics', 'investing', 'saving', 'retirement',
-  'tax-strategy', 'healthcare', 'debt', 'side-hustle',
-]
 
 export default function BlogIndexPage() {
   const posts = getAllPosts()

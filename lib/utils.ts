@@ -27,6 +27,7 @@ export function slugify(text: string): string {
 export const CATEGORY_LABELS: Record<string, string> = {
   'fire-basics': 'FIRE Basics',
   'investing': 'Investing',
+  'accounts': 'Accounts',
   'saving': 'Saving',
   'retirement': 'Retirement',
   'tax-strategy': 'Tax Strategy',
@@ -35,12 +36,16 @@ export const CATEGORY_LABELS: Record<string, string> = {
   'side-hustle': 'Side Hustle',
 }
 
+/** Every blog topic, in menu order. The blog index and the /blog/<category> hubs read this list. */
+export const CATEGORIES = Object.keys(CATEGORY_LABELS)
+
 export const CATEGORY_DESCRIPTIONS: Record<string, string> = {
   'fire-basics': 'Learn the fundamentals of financial independence and early retirement.',
   'investing': 'Index funds, brokers, asset allocation, and portfolio strategy.',
+  'accounts': '401(k)s, IRAs and Roth accounts: the limits, the rules and how each one works if you retire early.',
   'saving': 'Budgeting, savings rate, expense optimization, and frugality.',
   'retirement': 'Planning, withdrawal strategies, and early retirement lifestyle.',
-  'tax-strategy': '401(k), IRA, Roth, HSA, and tax optimization for FIRE.',
+  'tax-strategy': 'Roth conversions, capital gains, tax-loss harvesting and other tax moves for FIRE.',
   'healthcare': 'Health insurance, COBRA, ACA, and HSA strategies in early retirement.',
   'debt': 'Student loans, mortgages, and payoff strategies to reach FIRE faster.',
   'side-hustle': 'Freelancing, passive income, and building additional revenue streams.',

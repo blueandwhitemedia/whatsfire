@@ -2,16 +2,13 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { getPostsByCategory } from '@/lib/posts'
 import ArticleCard from '@/components/blog/ArticleCard'
-import { CATEGORY_LABELS, CATEGORY_DESCRIPTIONS } from '@/lib/utils'
+import { CATEGORIES, CATEGORY_LABELS, CATEGORY_DESCRIPTIONS } from '@/lib/utils'
 import { CategoryIcon } from '@/components/icons/SiteIcon'
 import CTABanner from '@/components/shared/CTABanner'
 import Link from 'next/link'
 import { breadcrumbJsonLd, jsonLdHtml } from '@/lib/schema'
 
-const VALID_CATEGORIES = [
-  'fire-basics', 'investing', 'saving', 'retirement',
-  'tax-strategy', 'healthcare', 'debt', 'side-hustle',
-]
+const VALID_CATEGORIES = CATEGORIES
 
 interface Props {
   params: Promise<{ category: string }>
