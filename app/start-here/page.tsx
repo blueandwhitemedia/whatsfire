@@ -134,7 +134,7 @@ export default function StartHerePage() {
               <div key={item.type} className="card text-center">
                 <SiteIcon name={item.icon} className="w-12 h-12 mx-auto mb-3 text-navy" />
                 <h3 className="font-display font-bold text-charcoal text-lg mb-1">{item.type}</h3>
-                <p className="text-amber-600 text-sm font-semibold">{item.spending}</p>
+                <p className="text-amber-700 text-sm font-semibold">{item.spending}</p>
                 <p className="text-charcoal text-sm font-semibold mb-3">{item.target}</p>
                 <p className="text-charcoal-600 text-sm leading-relaxed">{item.desc}</p>
               </div>

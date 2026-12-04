@@ -52,7 +52,7 @@ export default function HomePage() {
                 <div className="inline-flex items-center justify-center w-16 h-16 bg-navy rounded-2xl text-white mb-4">
                   <SiteIcon name={item.icon} className="w-9 h-9" />
                 </div>
-                <p className="section-label-amber mb-2">Step {item.step}</p>
+                <p className="section-label-amber-dark mb-2">Step {item.step}</p>
                 <h3 className="font-display text-xl font-bold text-charcoal mb-3">{item.title}</h3>
                 <p className="text-charcoal-600 text-sm leading-relaxed">{item.body}</p>
                 {'link' in item && (

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { getFeaturedAffiliates, getAffiliatesByCategory } from '@/lib/affiliates'
+import { getFeaturedAffiliates, getAffiliatesByCategory, affiliateLinkProps } from '@/lib/affiliates'
 import Disclosure from '@/components/shared/Disclosure'
 import CTABanner from '@/components/shared/CTABanner'
 import SiteIcon from '@/components/icons/SiteIcon'
@@ -67,9 +67,7 @@ export default function ResourcesPage() {
                   <div className="sm:text-right flex-shrink-0">
                     <p className="text-xs text-charcoal-400 mb-3">{affiliate.commission}</p>
                     <Link
-                      href={affiliate.url}
-                      target="_blank"
-                      rel="nofollow noopener sponsored"
+                      {...affiliateLinkProps(affiliate)}
                       className="btn-primary"
                     >
                       Try {affiliate.name}
@@ -95,9 +93,7 @@ export default function ResourcesPage() {
                     </h3>
                     <p className="text-charcoal-600 text-sm mb-4">{affiliate.description}</p>
                     <Link
-                      href={affiliate.url}
-                      target="_blank"
-                      rel="nofollow noopener sponsored"
+                      {...affiliateLinkProps(affiliate)}
                       className="btn-outline w-full text-center"
                     >
                       Try {affiliate.name}

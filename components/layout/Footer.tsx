@@ -23,10 +23,14 @@ const TOOLS_LINKS = [
 const LEGAL_LINKS = [
   { label: 'About', href: '/about' },
   { label: 'Editorial Policy', href: '/editorial-policy' },
+  { label: 'Contact', href: '/contact' },
   { label: 'Privacy Policy', href: '/privacy' },
   { label: 'Disclaimer', href: '/disclaimer' },
   { label: 'Terms of Use', href: '/terms' },
   { label: 'Affiliate Disclosure', href: '/disclosure' },
+  { label: 'Accessibility', href: '/accessibility' },
+  // The opt-out link U.S. state privacy laws ask for, on every page (#40.39).
+  { label: 'Do Not Sell or Share My Personal Information', href: '/privacy-choices' },
 ]
 
 export default function Footer() {
@@ -60,7 +64,7 @@ export default function Footer() {
             <p className="mt-3 text-sm text-white/60 leading-relaxed">
               Plain-English guides to financial independence and early retirement, for every income level.
             </p>
-            <p className="mt-4 text-xs text-white/40">
+            <p className="mt-4 text-xs text-white/60">
               © {new Date().getFullYear()} Blue and White Media Inc. What&apos;s FIRE? is owned and operated by Blue and White Media Inc.
             </p>
           </div>
@@ -125,9 +129,9 @@ export default function Footer() {
 
         {/* Disclaimer */}
         <div className="mt-10 pt-8 border-t border-white/10">
-          <p className="text-xs text-white/40 leading-relaxed max-w-4xl">
-            <strong className="text-white/60">Disclaimer:</strong> The information on What&apos;s FIRE? is for educational purposes only and is not financial, tax, or legal advice. Always consult a qualified financial advisor before making investment decisions. Some links on this site are affiliate links, and we may earn a commission at no extra cost to you. See our{' '}
-            <Link href="/disclosure" className="underline hover:text-white/60 transition-colors">
+          <p className="text-xs text-white/60 leading-relaxed max-w-4xl">
+            <strong className="text-white/80">Disclaimer:</strong> The information on What&apos;s FIRE? is for educational purposes only and is not financial, tax, or legal advice. Always consult a qualified financial advisor before making investment decisions. Some links on this site are affiliate links, and we may earn a commission at no extra cost to you. See our{' '}
+            <Link href="/disclosure" className="underline hover:text-white transition-colors">
               affiliate disclosure
             </Link>{' '}
             for details.

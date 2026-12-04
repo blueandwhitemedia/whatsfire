@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useId, useState } from 'react'
 import Link from 'next/link'
 import { cn } from '@/lib/utils'
 
@@ -77,22 +77,26 @@ interface SliderInputProps {
 }
 
 function SliderInput({ label, hint, value, min, max, step, format, onChange }: SliderInputProps) {
+  // The label names the slider for screen readers, and aria-valuetext reads the value as shown ($50K, not 50000).
+  const id = useId()
   return (
     <div>
       <div className="flex items-center justify-between mb-1.5">
-        <label className="text-sm font-medium text-charcoal">
+        <label htmlFor={id} className="text-sm font-medium text-charcoal">
           {label}
           {hint && <span className="text-charcoal-400 font-normal ml-1">({hint})</span>}
         </label>
         <span className="text-sm font-bold text-navy">{format(value)}</span>
       </div>
       <input
+        id={id}
         type="range"
         min={min}
         max={max}
         step={step}
         value={value}
         onChange={(e) => onChange(Number(e.target.value))}
+        aria-valuetext={format(value)}
         className="w-full h-2 bg-surface-border rounded-full appearance-none cursor-pointer accent-amber-500"
       />
       <div className="flex justify-between text-xs text-charcoal-400 mt-1">
@@ -244,7 +248,7 @@ export default function FireCalculator() {
           )}>
             <p className={cn(
               'text-xs font-semibold tracking-wider uppercase mb-2',
-              results.savingsRate >= 50 ? 'text-forest-600' : 'text-amber-600'
+              results.savingsRate >= 50 ? 'text-forest-600' : 'text-amber-700'
             )}>
               FIRE Level
             </p>

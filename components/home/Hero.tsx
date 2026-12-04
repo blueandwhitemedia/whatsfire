@@ -47,7 +47,7 @@ export default function Hero() {
           />
 
           {/* Trust line */}
-          <p className="mt-5 text-sm text-white/40">
+          <p className="mt-5 text-sm text-white/60">
             Get the free FIRE Starter Kit and new guides by email, at most once a week. Unsubscribe any time.
           </p>
         </div>
