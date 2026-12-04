@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import Link from 'next/link'
 
 const CONTENT_LINKS = [
@@ -50,10 +51,8 @@ export default function Footer() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
           {/* Brand */}
           <div className="lg:col-span-1">
-            <Link href="/" className="flex items-center gap-2">
-              <span className="font-display font-bold text-xl text-white">
-                What&apos;s FIRE? 🔥
-              </span>
+            <Link href="/" className="inline-flex items-center">
+              <Image src="/brand/logo-white.svg" alt="What's FIRE?" width={174} height={28} className="h-7 w-auto" unoptimized />
             </Link>
             <p className="mt-3 text-sm text-white/60 leading-relaxed">
               Plain-English guides to financial independence and early retirement, for every income level.
