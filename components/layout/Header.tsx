@@ -26,8 +26,8 @@ export default function Header() {
             <span className="hidden sm:block text-amber-500 text-lg">🔥</span>
           </Link>
 
-          {/* Desktop nav */}
-          <nav className="hidden md:flex items-center gap-1">
+          {/* Desktop nav: from 1024px. Between 768 and 1024 the links and buttons didn't fit and ran 95px off screen. */}
+          <nav className="hidden lg:flex items-center gap-1">
             {NAV_CATEGORIES.map((item) => (
               <Link
                 key={item.href}
@@ -52,7 +52,7 @@ export default function Header() {
           </nav>
 
           {/* CTA */}
-          <div className="hidden md:flex items-center gap-3">
+          <div className="hidden lg:flex items-center gap-3">
             <Link href="/start-here" className="text-sm font-semibold text-navy hover:text-forest-600 transition-colors">
               Start Here
             </Link>
@@ -63,7 +63,7 @@ export default function Header() {
 
           {/* Mobile hamburger */}
           <button
-            className="md:hidden p-2 rounded-md text-charcoal hover:bg-white transition-colors"
+            className="lg:hidden p-2 rounded-md text-charcoal hover:bg-white transition-colors"
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label="Toggle menu"
           >
@@ -81,7 +81,7 @@ export default function Header() {
       {/* Mobile menu */}
       <div
         className={cn(
-          'md:hidden border-t border-surface-border bg-cream transition-all duration-200',
+          'lg:hidden border-t border-surface-border bg-cream transition-all duration-200',
           mobileOpen ? 'block' : 'hidden'
         )}
       >
