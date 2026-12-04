@@ -32,7 +32,7 @@ const STEPS = [
     number: '03',
     title: 'Test the withdrawal rate',
     body: 'The 4% rule comes from a 1994 study of 30-year retirements. See what it was tested on, what later research found for 35, 40 and 50 years, and why the first few years of a retirement matter most.',
-    links: [{ label: 'The 4% rule explained', href: '/blog/investing/the-4-percent-rule-explained' }],
+    links: [{ label: 'The 4% rule explained', href: '/blog/fire-basics/the-4-percent-rule-explained' }],
   },
   {
     number: '04',

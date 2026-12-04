@@ -1,16 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
+import { liveTopicLinks } from '@/lib/topics'
 
-const CONTENT_LINKS = [
-  { label: 'FIRE Basics', href: '/blog/fire-basics' },
-  { label: 'Investing', href: '/blog/investing' },
-  { label: 'Saving', href: '/blog/saving' },
-  { label: 'Retirement', href: '/blog/retirement' },
-  { label: 'Tax Strategy', href: '/blog/tax-strategy' },
-  { label: 'Healthcare', href: '/blog/healthcare' },
-  { label: 'Debt', href: '/blog/debt' },
-  { label: 'Side Hustle', href: '/blog/side-hustle' },
-]
 
 const TOOLS_LINKS = [
   { label: 'FIRE Number Calculator', href: '/fire-number-calculator' },
@@ -75,7 +66,7 @@ export default function Footer() {
               Topics
             </h2>
             <ul className="space-y-2">
-              {CONTENT_LINKS.map((link) => (
+              {liveTopicLinks().map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
