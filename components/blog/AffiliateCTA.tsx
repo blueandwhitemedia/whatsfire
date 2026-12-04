@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { AffiliateLink } from '@/lib/affiliates'
+import { AffiliateLink, affiliateLinkProps } from '@/lib/affiliates'
 import SiteIcon from '@/components/icons/SiteIcon'
 
 interface AffiliateCTAProps {
@@ -12,9 +12,7 @@ export default function AffiliateCTA({ affiliate, variant = 'card' }: AffiliateC
     return (
       <span className="inline-flex items-center gap-1">
         <Link
-          href={affiliate.url}
-          target="_blank"
-          rel="nofollow noopener sponsored"
+          {...affiliateLinkProps(affiliate)}
           className="text-forest-600 font-medium hover:underline"
         >
           {affiliate.name}
@@ -27,7 +25,7 @@ export default function AffiliateCTA({ affiliate, variant = 'card' }: AffiliateC
   if (variant === 'sidebar') {
     return (
       <div className="bg-amber-50 border border-amber-200 rounded-xl p-5">
-        <p className="text-xs font-semibold tracking-wider uppercase text-amber-600 mb-2">
+        <p className="text-xs font-semibold tracking-wider uppercase text-amber-700 mb-2">
           Recommended Tool
         </p>
         <h4 className="font-display font-bold text-charcoal text-base mb-1">
@@ -35,9 +33,7 @@ export default function AffiliateCTA({ affiliate, variant = 'card' }: AffiliateC
         </h4>
         <p className="text-sm text-charcoal-600 mb-4">{affiliate.tagline}</p>
         <Link
-          href={affiliate.url}
-          target="_blank"
-          rel="nofollow noopener sponsored"
+          {...affiliateLinkProps(affiliate)}
           className="btn-primary w-full text-center text-sm"
         >
           Try {affiliate.name}
@@ -63,14 +59,12 @@ export default function AffiliateCTA({ affiliate, variant = 'card' }: AffiliateC
           </h4>
           <p className="text-white/70 text-sm mb-4">{affiliate.description}</p>
           <Link
-            href={affiliate.url}
-            target="_blank"
-            rel="nofollow noopener sponsored"
+            {...affiliateLinkProps(affiliate)}
             className="btn-primary text-sm"
           >
             Try {affiliate.name} Free
           </Link>
-          <span className="ml-3 text-xs text-white/40">Affiliate link</span>
+          <span className="ml-3 text-xs text-white/60">Affiliate link</span>
         </div>
       </div>
     </div>

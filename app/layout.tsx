@@ -4,6 +4,7 @@ import './globals.css'
 import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
 import { siteJsonLd, jsonLdHtml } from '@/lib/schema'
+import TagManager from '@/components/analytics/TagManager'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -60,6 +61,8 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${lora.variable}`}>
       <body>
+        {/* Google Tag Manager: live site only, after consent defaults and never with Global Privacy Control (#40.43). */}
+        <TagManager />
         {/* Organization and WebSite structured data, on every page (#40.64). */}
         <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(siteJsonLd)} />
         <Header />

@@ -28,7 +28,8 @@ const config: Config = {
           100: '#FEF3D0',
           500: '#F4A228',
           600: '#E08B10',
-          700: '#B56D0C',
+          // Darkened from #B56D0C (Dec 4, #40.29) so small amber text passes WCAG AA: 5.5:1 on white, 5.1:1 on cream.
+          700: '#985B0A',
         },
         cream: {
           DEFAULT: '#F8F7F2',

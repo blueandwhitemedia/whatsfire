@@ -89,6 +89,9 @@ export default function EmailCapture({
         <div className="flex flex-col sm:flex-row gap-3">
           <input
             type="email"
+            // A name for screen readers (the placeholder isn't one) and the autofill hint WCAG 1.3.5 asks for (#40.29).
+            aria-label="Email address"
+            autoComplete="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="Enter your email address"
@@ -117,7 +120,7 @@ export default function EmailCapture({
       'rounded-xl p-6 sm:p-8',
       variant === 'card' ? 'bg-navy text-white' : 'bg-white border border-surface-border'
     )}>
-      <p className="section-label-amber mb-3">Free Resource</p>
+      <p className={cn(variant === 'card' ? 'section-label-amber' : 'section-label-amber-dark', 'mb-3')}>Free Resource</p>
       <h3 className={cn(
         'font-display text-2xl font-bold mb-3',
         variant === 'card' ? 'text-white' : 'text-charcoal'
@@ -134,6 +137,8 @@ export default function EmailCapture({
         {honeypot}
         <input
           type="email"
+          aria-label="Email address"
+          autoComplete="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="your@email.com"
@@ -157,7 +162,7 @@ export default function EmailCapture({
       </form>
       <p className={cn(
         'text-xs mt-3',
-        variant === 'card' ? 'text-white/40' : 'text-charcoal-400'
+        variant === 'card' ? 'text-white/60' : 'text-charcoal-400'
       )}>
         Free. You&apos;ll also get new guides by email, at most once a week. Unsubscribe any time.
       </p>

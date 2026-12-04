@@ -105,3 +105,18 @@ export function getAffiliatesByCategory(
 export function getFeaturedAffiliates(): AffiliateLink[] {
   return Object.values(affiliates).filter((a) => a.featured)
 }
+
+/**
+ * The attributes every affiliate link carries: rel="sponsored" (#40.26), and the data-* attributes Tag Manager reads to
+ * send GA4's affiliate_click with the product and the company (#40.46, #40.56). GA4 records the page by itself.
+ */
+export function affiliateLinkProps(affiliate: AffiliateLink) {
+  return {
+    href: affiliate.url,
+    target: '_blank',
+    rel: 'nofollow noopener sponsored',
+    'data-analytics': 'affiliate',
+    'data-product-name': affiliate.name,
+    'data-retailer': affiliate.name,
+  } as const
+}

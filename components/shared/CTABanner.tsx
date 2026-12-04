@@ -33,6 +33,13 @@ export default function CTABanner({
     forest: 'text-white/70',
   }[variant]
 
+  // The small label above the headline: amber on navy, navy on amber, pale amber on green (each 4.5:1 or more).
+  const labelColor = {
+    amber: 'text-navy',
+    navy: 'text-amber-500',
+    forest: 'text-amber-100',
+  }[variant]
+
   const btnClass = {
     amber: 'btn-secondary',
     navy: 'btn-primary',
@@ -42,7 +49,7 @@ export default function CTABanner({
   return (
     <section className={`${bg} py-16`}>
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <p className="section-label-amber mb-3">Free Resource</p>
+        <p className={`text-xs font-semibold tracking-[0.15em] uppercase ${labelColor} mb-3`}>Free Resource</p>
         <h2 className={`font-display text-display-md font-bold ${headlineColor} mb-4`}>
           {headline}
         </h2>

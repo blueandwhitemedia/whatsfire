@@ -18,8 +18,9 @@
 
 @layer components {
   /* ── Buttons ────────────────────────────────────── */
+  /* Navy text, not white: white on amber is 2.1:1, navy is 6.8:1 (5.3:1 on hover). WCAG AA needs 4.5:1 (#40.29). */
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 px-6 py-3 bg-amber-500 text-white text-sm font-semibold rounded-lg hover:bg-amber-600 transition-all duration-200 whitespace-nowrap shadow-sm;
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 bg-amber-500 text-navy text-sm font-semibold rounded-lg hover:bg-amber-600 transition-all duration-200 whitespace-nowrap shadow-sm;
   }
 
   .btn-secondary {
@@ -43,8 +44,13 @@
     @apply text-xs font-semibold tracking-[0.15em] uppercase text-forest-500;
   }
 
+  /* For navy backgrounds. On cream or white use .section-label-amber-dark: amber-500 there is under 2:1. */
   .section-label-amber {
     @apply text-xs font-semibold tracking-[0.15em] uppercase text-amber-500;
+  }
+
+  .section-label-amber-dark {
+    @apply text-xs font-semibold tracking-[0.15em] uppercase text-amber-700;
   }
 
   /* ── Cards ──────────────────────────────────────── */
