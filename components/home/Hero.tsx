@@ -27,10 +27,10 @@ export default function Hero() {
           </div>
 
           {/* Headline */}
-          <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-[1.1] mb-6">
+          {/* No forced line break: the browser wraps it, keeps "isn't just" on one line and evens out the lines. */}
+          <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-[1.1] mb-6 text-balance">
             Financial freedom{' '}
-            <span className="text-amber-400 italic">isn&apos;t just</span>
-            <br />
+            <span className="text-amber-400 italic whitespace-nowrap">isn&apos;t just</span>{' '}
             for the wealthy.
           </h1>
 
