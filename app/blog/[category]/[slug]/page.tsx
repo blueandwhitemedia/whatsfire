@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { MDXRemote } from 'next-mdx-remote/rsc'
+import remarkGfm from 'remark-gfm'
 import AffiliateLink from '@/components/mdx/AffiliateLink'
 import { getPost, getAllPostSlugs, getPostsByCategory } from '@/lib/posts'
 import { formatDate, CATEGORY_LABELS, CATEGORY_EMOJIS } from '@/lib/utils'
@@ -105,7 +106,12 @@ export default async function ArticlePage({ params }: Props) {
           <Disclosure variant="article" />
 
           <div className="prose-fire mt-6">
-            <MDXRemote source={post.content} components={{ AffiliateLink }} />
+            {/* remark-gfm turns Markdown tables (| a | b |) into real tables; without it they print as raw text. */}
+            <MDXRemote
+              source={post.content}
+              components={{ AffiliateLink }}
+              options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }}
+            />
           </div>
 
           {/* Tags */}
