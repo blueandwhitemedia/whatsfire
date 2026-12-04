@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: "Financial Disclaimer — What's FIRE?",
+  title: 'Financial Disclaimer',
   description: "Important disclaimer about the financial information provided on What's FIRE?",
 }
 

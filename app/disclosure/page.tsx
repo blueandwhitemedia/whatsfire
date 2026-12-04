@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: "Affiliate Disclosure — What's FIRE?",
+  title: 'Affiliate Disclosure',
   description: "Our affiliate disclosure policy. Learn how What's FIRE? earns revenue and how we maintain editorial independence.",
 }
 
@@ -15,7 +15,7 @@ export default function DisclosurePage() {
             <strong>Last updated: March 2026</strong>
           </p>
           <p>
-            What&apos;s FIRE? (whatsfire.com) participates in affiliate marketing programs. This means we may earn a commission when you click certain links on our site and make a purchase or sign up for a service — at no additional cost to you.
+            What&apos;s FIRE? (whatsfire.com) participates in affiliate marketing programs. This means we may earn a commission when you click certain links on our site and make a purchase or sign up for a service, at no additional cost to you.
           </p>
           <h2>What this means for you</h2>
           <p>

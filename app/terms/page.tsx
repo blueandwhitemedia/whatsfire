@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: "Terms of Use | What's FIRE?",
+  title: 'Terms of Use',
   description: "The terms for using What's FIRE? (whatsfire.com): what the site is, what it is not, and how you may use it.",
 }
 

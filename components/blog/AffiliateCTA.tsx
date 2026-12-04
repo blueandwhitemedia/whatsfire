@@ -42,7 +42,7 @@ export default function AffiliateCTA({ affiliate, variant = 'card' }: AffiliateC
         >
           Try {affiliate.name}
         </Link>
-        <p className="text-xs text-charcoal-400 text-center mt-2">Affiliate link — see disclosure</p>
+        <p className="text-xs text-charcoal-400 text-center mt-2">Affiliate link. See our disclosure.</p>
       </div>
     )
   }

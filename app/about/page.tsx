@@ -6,7 +6,7 @@ import { AUTHOR } from '@/lib/author'
 // Text approved by Jonathan in C:\Websites\domains\whatsfire.com\author-2026-12-01.md (#12.139, #40.18): the site's
 // story, how it makes money and who checks the articles. His own story is on the author page (lib/author.ts).
 export const metadata: Metadata = {
-  title: "About What's FIRE?",
+  title: { absolute: "About What's FIRE?" },
   description:
     "Who runs What's FIRE?, how the site makes money, and how every article is sourced, dated and checked.",
 }

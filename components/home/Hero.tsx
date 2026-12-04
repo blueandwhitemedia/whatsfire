@@ -35,7 +35,7 @@ export default function Hero() {
 
           {/* Subheadline */}
           <p className="text-lg sm:text-xl text-white/70 leading-relaxed mb-10 max-w-2xl">
-            What&apos;s FIRE? It&apos;s your roadmap to financial independence and early retirement —
+            What&apos;s FIRE? It&apos;s your roadmap to financial independence and early retirement,
             no trust fund required. Plain-English guides, calculators, and a clear path
             forward at any income level.
           </p>
@@ -58,9 +58,10 @@ export default function Hero() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-0 sm:divide-x sm:divide-white/10">
             {[
-              { label: 'The FIRE Rule', value: '4%', sub: 'Safe withdrawal rate' },
+              { label: 'The FIRE Rule', value: '4%', sub: 'First-year withdrawal (Bengen, 1994)' },
               { label: 'FIRE Number Target', value: '25×', sub: 'Your annual expenses' },
-              { label: 'Average FIRE Age', value: '40s', sub: 'With consistent saving' },
+              // From the savings-rate table in content/posts/fire-basics/how-to-calculate-your-fire-number.mdx.
+              { label: 'At a 50% Savings Rate', value: '15–17 yrs', sub: 'To 25× spending, at 7% or 5% after inflation' },
             ].map((stat) => (
               <div key={stat.label} className="sm:px-8 first:pl-0 last:pr-0 text-center sm:text-left">
                 <p className="text-xs font-semibold tracking-[0.15em] uppercase text-amber-500 mb-1">
