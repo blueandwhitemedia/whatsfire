@@ -68,6 +68,13 @@ export default function MegaBackdoorCalculator() {
   const [employerInput, setEmployerInput] = useState('10000')
   const [age, setAge] = useState<AgeBand>('under50')
 
+  // A deferral left at one year's maximum follows the maximum when the year changes, so the starting figures match
+  // the article's worked example ($37,500 in 2026, $39,500 in 2027). A typed amount stays as typed.
+  function changeYear(next: TaxYear) {
+    if (toAmount(deferralsInput) === LIMITS[year].deferral) setDeferralsInput(String(LIMITS[next].deferral))
+    setYear(next)
+  }
+
   const deferrals = toAmount(deferralsInput)
   const employer = toAmount(employerInput)
   const r = calculate(year, deferrals, employer, age)
@@ -97,7 +104,7 @@ export default function MegaBackdoorCalculator() {
                     name={`${id}-year`}
                     value={y}
                     checked={year === y}
-                    onChange={() => setYear(y)}
+                    onChange={() => changeYear(y)}
                     className="peer sr-only"
                   />
                   <span
