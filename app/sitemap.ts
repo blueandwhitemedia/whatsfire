@@ -5,7 +5,7 @@ const BASE = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://whatsfire.com'
 
 // Updates itself: every MDX post in content/posts is listed with its own date (#40.62).
 export default function sitemap(): MetadataRoute.Sitemap {
-  const pages = ['', '/start-here', '/blog', '/fire-number-calculator', '/resources', '/about', '/authors/jonathan-seal', '/disclosure', '/disclaimer', '/privacy', '/terms']
+  const pages = ['', '/start-here', '/blog', '/fire-number-calculator', '/fire-number-table', '/resources', '/about', '/authors/jonathan-seal', '/disclosure', '/disclaimer', '/privacy', '/terms']
   const posts = getAllPosts()
   const categories = Array.from(new Set(posts.map((p) => p.category)))
 

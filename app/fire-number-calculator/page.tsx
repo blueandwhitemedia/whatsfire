@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import FireCalculator from '@/components/calculator/FireCalculator'
 import CTABanner from '@/components/shared/CTABanner'
 
@@ -54,6 +55,10 @@ export default function FireNumberCalculatorPage() {
             </p>
             <p>
               If you spend $50,000/year and use the 4% rule: $50,000 ÷ 0.04 = <strong>$1,250,000</strong>
+            </p>
+            <p>
+              For every spending level from $20,000 to $250,000 at four withdrawal rates, see the{' '}
+              <Link href="/fire-number-table">FIRE Number Table</Link>.
             </p>
 
             <h3>Years to FIRE Formula</h3>

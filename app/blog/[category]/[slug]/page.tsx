@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { compileMDX } from 'next-mdx-remote/rsc'
 import remarkGfm from 'remark-gfm'
 import AffiliateLink from '@/components/mdx/AffiliateLink'
+import MegaBackdoorCalculator from '@/components/calculator/MegaBackdoorCalculator'
 import { getPost, getAllPostSlugs, getPostsByCategory } from '@/lib/posts'
 import { formatDate, CATEGORY_LABELS } from '@/lib/utils'
 import { CategoryIcon } from '@/components/icons/SiteIcon'
@@ -67,7 +68,7 @@ export default async function ArticlePage({ params }: Props) {
   const toc: TocItem[] = []
   const { content } = await compileMDX({
     source: post.content,
-    components: { AffiliateLink },
+    components: { AffiliateLink, MegaBackdoorCalculator },
     options: {
       // remark-gfm turns Markdown tables (| a | b |) into real tables; without it they print as raw text.
       mdxOptions: { remarkPlugins: [remarkGfm], rehypePlugins: [rehypeHeadingIds(toc)] },
@@ -156,7 +157,8 @@ export default async function ArticlePage({ params }: Props) {
       {/* Article body */}
       <article className="py-12 bg-cream">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Disclosure variant="article" />
+          {/* Only articles that use an affiliate link say they do; the rest would be telling readers something untrue. */}
+          {/<AffiliateLink\b/.test(post.content) && <Disclosure variant="article" />}
 
           <TableOfContents items={toc} />
 

@@ -14,6 +14,7 @@ const CONTENT_LINKS = [
 
 const TOOLS_LINKS = [
   { label: 'FIRE Number Calculator', href: '/fire-number-calculator' },
+  { label: 'FIRE Number Table', href: '/fire-number-table' },
   { label: 'Resources', href: '/resources' },
   { label: 'Start Here', href: '/start-here' },
   { label: 'Blog', href: '/blog' },
