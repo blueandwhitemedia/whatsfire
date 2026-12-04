@@ -10,6 +10,7 @@ import { formatDate, CATEGORY_LABELS } from '@/lib/utils'
 import { CategoryIcon } from '@/components/icons/SiteIcon'
 import AuthorBio from '@/components/blog/AuthorBio'
 import Disclosure from '@/components/shared/Disclosure'
+import { productsInArticle, isAffiliate } from '@/lib/affiliates'
 import ArticleCard from '@/components/blog/ArticleCard'
 import EmailCapture from '@/components/home/EmailCapture'
 import TableOfContents from '@/components/blog/TableOfContents'
@@ -63,6 +64,8 @@ export default async function ArticlePage({ params }: Props) {
 
   const categoryLabel = CATEGORY_LABELS[category] ?? category
   const path = `/blog/${category}/${slug}`
+  // A product link is plain until its program approves the site (lib/affiliates.ts), so only these need disclosing.
+  const affiliateProducts = productsInArticle(post.content).filter(isAffiliate)
 
   // Compiled here rather than with <MDXRemote> so the table of contents is known before the page renders.
   const toc: TocItem[] = []
@@ -158,7 +161,9 @@ export default async function ArticlePage({ params }: Props) {
       <article className="py-12 bg-cream">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Only articles that use an affiliate link say they do; the rest would be telling readers something untrue. */}
-          {/<AffiliateLink\b/.test(post.content) && <Disclosure variant="article" />}
+          {affiliateProducts.length > 0 && (
+            <Disclosure variant="article" amazon={affiliateProducts.some((p) => p.retailer === 'Amazon')} />
+          )}
 
           <TableOfContents items={toc} />
 
