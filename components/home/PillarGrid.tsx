@@ -24,7 +24,7 @@ export default function PillarGrid() {
             Everything you need to know about FIRE
           </h2>
           <p className="text-charcoal-600 max-w-2xl mx-auto">
-            From the basics to advanced tax strategy — explore every topic on the path to financial independence.
+            From the basics to advanced tax strategy: every topic on the path to financial independence.
           </p>
         </div>
 

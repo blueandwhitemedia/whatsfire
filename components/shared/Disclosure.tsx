@@ -8,7 +8,7 @@ export default function Disclosure({ variant = 'default' }: DisclosureProps) {
   if (variant === 'inline') {
     return (
       <span className="text-xs text-charcoal-400 italic">
-        (affiliate link —{' '}
+        (affiliate link, see{' '}
         <Link href="/disclosure" className="underline hover:text-charcoal">
           disclosure
         </Link>

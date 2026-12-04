@@ -30,7 +30,7 @@ export const affiliates: Record<string, AffiliateLink> = {
     name: 'Empower (Personal Capital)',
     tagline: 'Free wealth management & retirement dashboard',
     description:
-      'Track all your accounts in one place — investments, savings, and spending. The free dashboard is used by millions on their FIRE journey.',
+      'Track your investment, retirement and bank accounts in one place on a free dashboard, including your net worth and spending.',
     url: 'https://empowerfinance.com/?ref=whatsfire',
     commission: '$100 per qualified user',
     category: 'tools',
