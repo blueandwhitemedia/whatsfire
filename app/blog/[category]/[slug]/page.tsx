@@ -157,7 +157,8 @@ export default async function ArticlePage({ params }: Props) {
       {/* Article body */}
       <article className="py-12 bg-cream">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Disclosure variant="article" />
+          {/* Only articles that use an affiliate link say they do; the rest would be telling readers something untrue. */}
+          {/<AffiliateLink\b/.test(post.content) && <Disclosure variant="article" />}
 
           <TableOfContents items={toc} />
 
