@@ -4,12 +4,18 @@ import matter from 'gray-matter'
 
 const postsDirectory = path.join(process.cwd(), 'content/posts')
 
+// YAML turns an unquoted 2026-12-01 into a Date; keep every date as YYYY-MM-DD text.
+const asDate = (v: unknown): string | undefined =>
+  v instanceof Date ? v.toISOString().slice(0, 10) : v ? String(v) : undefined
+
 export interface PostMeta {
   slug: string
   category: string
   title: string
   description: string
   date: string
+  /** When the facts were last rechecked (docs/editorial-standards.md). Absent until an article is checked. */
+  updated?: string
   tags: string[]
   readTime: number
   featured: boolean
@@ -42,6 +48,7 @@ export function getAllPosts(): PostMeta[] {
         title: data.title as string,
         description: data.description as string,
         date: data.date as string,
+        updated: asDate(data.updated),
         tags: (data.tags as string[]) || [],
         readTime: (data.readTime as number) || 5,
         featured: (data.featured as boolean) || false,
@@ -79,6 +86,7 @@ export function getPost(category: string, slug: string): Post | null {
     title: data.title as string,
     description: data.description as string,
     date: data.date as string,
+    updated: asDate(data.updated),
     tags: (data.tags as string[]) || [],
     readTime: (data.readTime as number) || 5,
     featured: (data.featured as boolean) || false,

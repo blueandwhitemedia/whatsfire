@@ -5,9 +5,9 @@ import Disclosure from '@/components/shared/Disclosure'
 import CTABanner from '@/components/shared/CTABanner'
 
 export const metadata: Metadata = {
-  title: 'Best FIRE Tools & Resources — Curated for Financial Independence',
+  title: 'Best FIRE Tools and Resources for Financial Independence',
   description:
-    'Curated tools, apps, and resources to accelerate your FIRE journey. From FIRE calculators to brokerage accounts — everything the What\'s FIRE? team recommends.',
+    'Tools, apps and accounts for financial independence, from FIRE calculators to brokerage accounts, and what each one is for.',
 }
 
 export default function ResourcesPage() {

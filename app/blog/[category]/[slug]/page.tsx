@@ -10,6 +10,7 @@ import AuthorBio from '@/components/blog/AuthorBio'
 import Disclosure from '@/components/shared/Disclosure'
 import ArticleCard from '@/components/blog/ArticleCard'
 import EmailCapture from '@/components/home/EmailCapture'
+import { AUTHOR, authorJsonLd } from '@/lib/author'
 
 interface Props {
   params: Promise<{ category: string; slug: string }>
@@ -24,9 +25,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: post.title,
     description: post.description,
     keywords: post.tags,
+    authors: [{ name: AUTHOR.name, url: AUTHOR.path }],
     openGraph: {
       type: 'article',
       publishedTime: post.date,
+      modifiedTime: post.updated ?? post.date,
+      authors: [AUTHOR.name],
     },
   }
 }
@@ -54,11 +58,8 @@ export default async function ArticlePage({ params }: Props) {
     headline: post.title,
     description: post.description,
     datePublished: post.date,
-    author: {
-      '@type': 'Organization',
-      name: "What's FIRE?",
-      url: 'https://whatsfire.com',
-    },
+    dateModified: post.updated ?? post.date,
+    author: authorJsonLd,
     publisher: {
       '@type': 'Organization',
       name: "What's FIRE?",
@@ -92,11 +93,30 @@ export default async function ArticlePage({ params }: Props) {
             {post.title}
           </h1>
           <p className="text-white/70 text-lg leading-relaxed mb-8">{post.description}</p>
-          <div className="flex items-center gap-4 text-sm text-white/50">
-            <span>{formatDate(post.date)}</span>
-            <span>·</span>
+          {/* Byline (author-2026-12-01.md, section 1). "Facts checked" shows only once an article has an `updated`
+              date, which changes only when its facts are rechecked (docs/editorial-standards.md). */}
+          <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-white/60">
+            <span>
+              By{' '}
+              <Link href={AUTHOR.path} className="text-white/90 hover:text-white underline-offset-2 hover:underline">
+                {AUTHOR.name}
+              </Link>
+            </span>
+            <span aria-hidden="true">·</span>
+            {post.updated ? (
+              <span>Facts checked {formatDate(post.updated)}</span>
+            ) : (
+              <span>Published {formatDate(post.date)}</span>
+            )}
+            {post.updated && post.updated !== post.date && (
+              <>
+                <span aria-hidden="true">·</span>
+                <span>First published {formatDate(post.date)}</span>
+              </>
+            )}
+            <span aria-hidden="true">·</span>
             <span>{post.readTime} min read</span>
-          </div>
+          </p>
         </div>
       </section>
 
