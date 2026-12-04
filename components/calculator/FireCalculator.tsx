@@ -157,7 +157,7 @@ export default function FireCalculator() {
           />
           <SliderInput
             label="Expected Annual Return"
-            hint="historical avg ~7%"
+            hint="after inflation"
             value={inputs.expectedReturn}
             min={1}
             max={15}
@@ -180,14 +180,14 @@ export default function FireCalculator() {
 
       {/* Results */}
       <div className="flex flex-col gap-4">
-        {/* FIRE Number — hero card */}
+        {/* FIRE Number: hero card */}
         <div className="bg-navy rounded-2xl p-6 sm:p-8 text-white">
           <p className="section-label-amber mb-3">Your FIRE Number</p>
           <p className="font-display text-5xl sm:text-6xl font-bold text-amber-400 mb-2">
             {formatCurrency(results.fireNumber)}
           </p>
           <p className="text-white/70 text-sm">
-            The amount you need invested to retire — generating{' '}
+            The amount you need invested to cover{' '}
             <strong className="text-white">
               ${inputs.annualExpenses.toLocaleString()}/yr
             </strong>{' '}

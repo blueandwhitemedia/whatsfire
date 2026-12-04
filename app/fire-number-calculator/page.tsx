@@ -3,9 +3,9 @@ import FireCalculator from '@/components/calculator/FireCalculator'
 import CTABanner from '@/components/shared/CTABanner'
 
 export const metadata: Metadata = {
-  title: 'FIRE Number Calculator — How Much Do You Need to Retire Early?',
+  title: 'FIRE Number Calculator: How Much Do You Need to Retire Early?',
   description:
-    'Calculate your FIRE number — the exact amount you need to retire early based on your expenses, savings rate, and investment returns. Free interactive tool.',
+    'Calculate your FIRE number, the amount you need invested to retire early, from your spending, savings and expected return. Free, no sign-up.',
   keywords: [
     'FIRE number calculator',
     'how much to retire early',
@@ -26,7 +26,7 @@ export default function FireNumberCalculatorPage() {
             FIRE Number Calculator
           </h1>
           <p className="text-lg text-white/70 max-w-2xl mx-auto">
-            Find out exactly how much you need to retire early — and how many years it&apos;ll take at your current savings rate.
+            See how much you need invested to retire early, and how many years it&apos;ll take at your current savings rate.
           </p>
         </div>
       </section>
@@ -47,7 +47,7 @@ export default function FireNumberCalculatorPage() {
           <div className="prose-fire">
             <h3>The 4% Rule</h3>
             <p>
-              Your FIRE number is based on the <strong>4% safe withdrawal rate</strong> — a rule of thumb from the Trinity Study that shows a 4% annual withdrawal from a diversified portfolio has historically never depleted over 30+ years.
+              Your FIRE number is based on the <strong>4% safe withdrawal rate</strong>, a rule of thumb from William Bengen&apos;s 1994 study of U.S. returns since 1926: take 4% in the first year, raise that amount with inflation each year, and in his data a half-stock, half-bond portfolio never ran out in less than 33 years. It was tested on 30-year retirements, so people retiring in their 30s or 40s often use 3% to 3.5% instead (<a href="/blog/investing/the-4-percent-rule-explained">the research behind the 4% rule</a>).
             </p>
             <p>
               <strong>FIRE Number = Annual Expenses ÷ Withdrawal Rate</strong>
@@ -63,23 +63,23 @@ export default function FireNumberCalculatorPage() {
             <ul>
               <li>Your current savings</li>
               <li>How much you contribute each year</li>
-              <li>Your expected investment return (default: 7% real return, historically typical for index funds)</li>
+              <li>Your expected investment return after inflation (it starts at 7%; try 5% as well, because no one knows future returns)</li>
             </ul>
 
             <h3>What&apos;s a Good Savings Rate?</h3>
             <p>
-              The single biggest driver of your FIRE timeline is your <strong>savings rate</strong> — the percentage of income you invest. Here&apos;s a rough guide:
+              The biggest driver of your FIRE timeline is your <strong>savings rate</strong>, the share of your take-home pay you invest. Starting from nothing at 25, with a 5% return after inflation and a target of 25 times your spending:
             </p>
             <ul>
-              <li><strong>10–15%</strong> — Traditional retirement (retire in your 60s)</li>
-              <li><strong>25–30%</strong> — Getting there (retire in your 50s)</li>
-              <li><strong>40–50%</strong> — FIRE territory (retire in your 40s)</li>
-              <li><strong>60–70%+</strong> — LeanFIRE/aggressive (retire in your 30s)</li>
+              <li><strong>15%:</strong> about 43 years, so retiring in your late 60s</li>
+              <li><strong>30%:</strong> about 28 years, in your early 50s</li>
+              <li><strong>50%:</strong> about 17 years, in your early 40s</li>
+              <li><strong>70%:</strong> about 9 years, in your mid 30s</li>
             </ul>
 
             <h3>Important Caveats</h3>
             <p>
-              This calculator provides estimates based on simplified assumptions. Actual results will vary based on market returns, inflation, tax changes, and life circumstances. This is not financial advice — consult a qualified financial advisor for a personalized retirement plan.
+              This calculator provides estimates based on simplified assumptions. Actual results will vary based on market returns, inflation, tax changes, and life circumstances. This is not financial advice. For a plan built around your own situation, talk to a qualified financial adviser.
             </p>
           </div>
         </div>
