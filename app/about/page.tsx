@@ -102,6 +102,9 @@ export default function AboutPage() {
               If a CFP or CPA reviews articles here in the future, their name and credentials will be shown on each
               article they checked.
             </p>
+            <p>
+              The full process is on the <Link href="/editorial-policy">editorial policy</Link> page.
+            </p>
 
             <h2>Get in touch</h2>
             <p>
