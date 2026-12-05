@@ -5,14 +5,12 @@ import Link from 'next/link'
 import { useState } from 'react'
 import { cn } from '@/lib/utils'
 
-const NAV_CATEGORIES = [
-  { label: 'Investing', href: '/blog/investing' },
-  { label: 'Saving', href: '/blog/saving' },
-  { label: 'Retirement', href: '/blog/retirement' },
-  { label: 'Tax Strategy', href: '/blog/tax-strategy' },
-]
+// The topics come from the layout: only topics with at least one article (lib/topics.ts, #40.21). The desktop bar fits
+// three next to Calculator and Resources at 1024px and four from 1280px (a fourth wrapped onto two rows at 1024);
+// the phone menu lists them all.
+const DESKTOP_TOPICS = 4
 
-export default function Header() {
+export default function Header({ topics }: { topics: { label: string; href: string }[] }) {
   const [mobileOpen, setMobileOpen] = useState(false)
 
   return (
@@ -27,11 +25,14 @@ export default function Header() {
 
           {/* Desktop nav: from 1024px. Between 768 and 1024 the links and buttons didn't fit and ran 95px off screen. */}
           <nav className="hidden lg:flex items-center gap-1">
-            {NAV_CATEGORIES.map((item) => (
+            {topics.slice(0, DESKTOP_TOPICS).map((item, i) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className="px-3 py-2 text-sm font-medium text-charcoal-600 hover:text-navy rounded-md hover:bg-white transition-colors duration-150"
+                className={cn(
+                  'px-3 py-2 text-sm font-medium text-charcoal-600 hover:text-navy rounded-md hover:bg-white transition-colors duration-150',
+                  i >= 3 && 'hidden xl:block'
+                )}
               >
                 {item.label}
               </Link>
@@ -85,7 +86,7 @@ export default function Header() {
         )}
       >
         <nav className="max-w-7xl mx-auto px-4 py-4 flex flex-col gap-1">
-          {NAV_CATEGORIES.map((item) => (
+          {topics.map((item) => (
             <Link
               key={item.href}
               href={item.href}

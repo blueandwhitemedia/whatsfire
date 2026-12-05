@@ -17,6 +17,17 @@ const SECURITY_HEADERS = [
 const nextConfig: NextConfig = {
   pageExtensions: ['ts', 'tsx', 'mdx'],
   poweredByHeader: false,
+  // Pages that moved before launch keep working at their old address (#40.21: the 4% rule article moved to FIRE Basics,
+  // where the keyword plan puts it).
+  async redirects() {
+    return [
+      {
+        source: '/blog/investing/the-4-percent-rule-explained',
+        destination: '/blog/fire-basics/the-4-percent-rule-explained',
+        permanent: true,
+      },
+    ]
+  },
   async headers() {
     return [
       { source: '/:path*', headers: SECURITY_HEADERS },

@@ -5,6 +5,7 @@ import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
 import { siteJsonLd, jsonLdHtml } from '@/lib/schema'
 import TagManager from '@/components/analytics/TagManager'
+import { liveTopicLinks } from '@/lib/topics'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -65,7 +66,7 @@ export default function RootLayout({
         <TagManager />
         {/* Organization and WebSite structured data, on every page (#40.64). */}
         <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(siteJsonLd)} />
-        <Header />
+        <Header topics={liveTopicLinks()} />
         <main>{children}</main>
         <Footer />
       </body>

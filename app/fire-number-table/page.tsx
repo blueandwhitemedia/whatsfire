@@ -337,7 +337,7 @@ export default function FireNumberTablePage() {
               puts the safe starting rate at 3.9% for 30 years, 3.5% for 35 years and{' '}
               {pct(MORNINGSTAR_40_YEAR_BP)} for 40 years, each with a 90% chance of money left at the end (
               <a href={MORNINGSTAR_URL}>Morningstar</a>). The{' '}
-              <Link href="/blog/investing/the-4-percent-rule-explained">4% rule article</Link> goes through this
+              <Link href="/blog/fire-basics/the-4-percent-rule-explained">4% rule article</Link> goes through this
               research in more detail.
             </p>
 

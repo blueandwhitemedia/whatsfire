@@ -151,9 +151,17 @@ export default function SiteIcon({ name, ...props }: Props) {
   )
 }
 
-const TOPICS = new Set<string>(['fire-basics', 'investing', 'saving', 'retirement', 'tax-strategy', 'healthcare', 'debt', 'side-hustle'])
+// Each topic's icon (topic slugs are in lib/utils.ts). The six topics reuse the approved drawings: Accounts gets the
+// piggy bank, Early Withdrawals the sunset, Earning More the briefcase. Anything else gets the plain article page.
+const TOPIC_ICONS: Record<string, IconName> = {
+  'fire-basics': 'fire-basics',
+  'investing': 'investing',
+  'accounts': 'saving',
+  'early-withdrawals': 'retirement',
+  'tax-strategy': 'tax-strategy',
+  'earning-more': 'side-hustle',
+}
 
-// A topic's icon (topic slugs are in lib/utils.ts). Anything else gets the plain article page.
 export function CategoryIcon({ category, ...props }: Omit<Props, 'name'> & { category: string }) {
-  return <SiteIcon name={(TOPICS.has(category) ? category : 'article') as IconName} {...props} />
+  return <SiteIcon name={TOPIC_ICONS[category] ?? 'article'} {...props} />
 }

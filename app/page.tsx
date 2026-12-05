@@ -45,7 +45,7 @@ export default function HomePage() {
                 icon: 'goal',
                 title: 'Reach Your FIRE Number',
                 body: 'Your FIRE number is 25 times a year of spending, the target behind the 4% rule. In U.S. market history since 1926, a 4% first-year withdrawal, raised with inflation each year, lasted at least 30 years. Longer retirements call for a lower rate.',
-                link: { label: 'How the 4% rule was tested', href: '/blog/investing/the-4-percent-rule-explained' },
+                link: { label: 'How the 4% rule was tested', href: '/blog/fire-basics/the-4-percent-rule-explained' },
               },
             ] as const).map((item) => (
               <div key={item.step} className="text-center">

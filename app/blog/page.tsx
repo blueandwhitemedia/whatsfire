@@ -1,14 +1,15 @@
 import type { Metadata } from 'next'
 import { getAllPosts } from '@/lib/posts'
 import ArticleCard from '@/components/blog/ArticleCard'
-import { CATEGORIES, CATEGORY_LABELS } from '@/lib/utils'
+import { CATEGORY_LABELS } from '@/lib/utils'
+import { liveCategories } from '@/lib/topics'
 import SiteIcon, { CategoryIcon } from '@/components/icons/SiteIcon'
 import Link from 'next/link'
 
 export const metadata: Metadata = {
   title: 'Blog: Financial Independence and FIRE Articles',
   description:
-    'In-depth guides on FIRE, investing, saving, tax strategy, and early retirement. Browse all articles from What\'s FIRE?',
+    "Guides to financial independence for people who already save and invest: the FIRE math, investing, retirement accounts and taxes.",
 }
 
 export default function BlogIndexPage() {
@@ -23,7 +24,7 @@ export default function BlogIndexPage() {
             The FIRE Blog
           </h1>
           <p className="text-white/60 mt-3 max-w-xl">
-            Plain-English guides on financial independence, investing, saving, and early retirement.
+            Plain-English guides to the math, the accounts and the investing behind financial independence.
           </p>
         </div>
       </section>
@@ -38,7 +39,7 @@ export default function BlogIndexPage() {
             >
               All
             </Link>
-            {CATEGORIES.map((cat) => (
+            {liveCategories().map((cat) => (
               <Link
                 key={cat}
                 href={`/blog/${cat}`}

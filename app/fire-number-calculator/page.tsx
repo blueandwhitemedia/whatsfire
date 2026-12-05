@@ -48,7 +48,7 @@ export default function FireNumberCalculatorPage() {
           <div className="prose-fire">
             <h3>The 4% Rule</h3>
             <p>
-              Your FIRE number is based on the <strong>4% safe withdrawal rate</strong>, a rule of thumb from William Bengen&apos;s 1994 study of U.S. returns since 1926: take 4% in the first year, raise that amount with inflation each year, and in his data a half-stock, half-bond portfolio never ran out in less than 33 years. It was tested on 30-year retirements, so people retiring in their 30s or 40s often use 3% to 3.5% instead (<a href="/blog/investing/the-4-percent-rule-explained">the research behind the 4% rule</a>).
+              Your FIRE number is based on the <strong>4% safe withdrawal rate</strong>, a rule of thumb from William Bengen&apos;s 1994 study of U.S. returns since 1926: take 4% in the first year, raise that amount with inflation each year, and in his data a half-stock, half-bond portfolio never ran out in less than 33 years. It was tested on 30-year retirements, so people retiring in their 30s or 40s often use 3% to 3.5% instead (<a href="/blog/fire-basics/the-4-percent-rule-explained">the research behind the 4% rule</a>).
             </p>
             <p>
               <strong>FIRE Number = Annual Expenses ÷ Withdrawal Rate</strong>

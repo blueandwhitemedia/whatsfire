@@ -5,7 +5,7 @@ import { compileMDX } from 'next-mdx-remote/rsc'
 import remarkGfm from 'remark-gfm'
 import AffiliateLink from '@/components/mdx/AffiliateLink'
 import MegaBackdoorCalculator from '@/components/calculator/MegaBackdoorCalculator'
-import { getPost, getAllPostSlugs, getPostsByCategory } from '@/lib/posts'
+import { getPost, getAllPostSlugs, getPostsByCategory, getAllPosts } from '@/lib/posts'
 import { formatDate, CATEGORY_LABELS } from '@/lib/utils'
 import { CategoryIcon } from '@/components/icons/SiteIcon'
 import AuthorBio from '@/components/blog/AuthorBio'
@@ -58,9 +58,11 @@ export default async function ArticlePage({ params }: Props) {
 
   if (!post) notFound()
 
-  const related = getPostsByCategory(category)
-    .filter((p) => p.slug !== slug)
-    .slice(0, 3)
+  // Three related articles: the same topic first, then the newest from other topics, so an article that is alone in its
+  // topic still links on (page-plan.md: every article links to its hub and to siblings).
+  const sameTopic = getPostsByCategory(category).filter((p) => p.slug !== slug)
+  const related = [...sameTopic, ...getAllPosts().filter((p) => p.category !== category)].slice(0, 3)
+  const relatedHeading = sameTopic.length >= 3 ? `More on ${CATEGORY_LABELS[category] ?? category}` : 'Keep reading'
 
   const categoryLabel = CATEGORY_LABELS[category] ?? category
   const path = `/blog/${category}/${slug}`
@@ -207,7 +209,7 @@ export default async function ArticlePage({ params }: Props) {
         <section className="py-16 bg-cream">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <h2 className="font-display text-2xl font-bold text-charcoal mb-6">
-              More on {categoryLabel}
+              {relatedHeading}
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
               {related.map((p) => (
