@@ -1,9 +1,19 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
+import { AUTHOR } from '@/lib/author'
+import { AMAZON_LINE } from '@/components/shared/Disclosure'
 
+// Rewritten Dec 4, 2026 (#40.26) for how the site actually earns: Amazon book links on the shared Associates account,
+// AdSense once approved, and plain tool links until a program approves the site (lib/affiliates.ts). Legal copy: any
+// change needs Jonathan's OK, and the date below changes with it.
 export const metadata: Metadata = {
   title: 'Affiliate Disclosure',
-  description: "Our affiliate disclosure policy. Learn how What's FIRE? earns revenue and how we maintain editorial independence.",
+  description:
+    "How What's FIRE? makes money: Amazon book links, ads, and how affiliate links are labeled. A commission never decides what we write.",
+  alternates: { canonical: '/disclosure' },
 }
+
+const EMAIL = AUTHOR.email
 
 export default function DisclosurePage() {
   return (
@@ -12,26 +22,49 @@ export default function DisclosurePage() {
         <h1 className="font-display text-3xl font-bold text-charcoal mb-8">Affiliate Disclosure</h1>
         <div className="prose-fire">
           <p>
-            <strong>Last updated: March 2026</strong>
+            <strong>Last updated: December 4, 2026</strong>
           </p>
           <p>
-            What&apos;s FIRE? (whatsfire.com) participates in affiliate marketing programs. This means we may earn a commission when you click certain links on our site and make a purchase or sign up for a service, at no additional cost to you.
+            What&apos;s FIRE? is free to read. It&apos;s paid for by commissions on some links and, on some pages, by
+            ads. This page explains both.
           </p>
-          <h2>What this means for you</h2>
+
+          <h2>Amazon</h2>
+          <p>{AMAZON_LINE}</p>
           <p>
-            When you see a link marked as an affiliate link (or labeled &quot;sponsored&quot;), clicking that link may result in us receiving a small commission. This commission helps fund the free content we produce.
+            The book links on our <Link href="/resources">Books and Tools</Link> page, and in some articles, go to
+            Amazon. If you buy through one, Amazon pays us a small share of the sale. You pay Amazon&apos;s normal
+            price. We don&apos;t show Amazon prices, star ratings or customer reviews.
           </p>
-          <h2>Our editorial independence</h2>
+
+          <h2>Other affiliate links</h2>
           <p>
-            Affiliate relationships do <strong>not</strong> influence our editorial opinions, rankings, or recommendations. We only recommend products and services we genuinely believe provide value to our readers. We never accept payment to change a review or ranking.
+            Right now Amazon is the only company that pays us for links. Links to planning tools and other companies
+            are plain links. If we join a company&apos;s affiliate program later, its links will say &quot;Affiliate
+            link&quot; where they appear, and an article that has one will say so at the top.
           </p>
-          <h2>FTC compliance</h2>
           <p>
-            In accordance with the FTC&apos;s guidelines, we disclose any material connection between ourselves and product/service providers. Affiliate links are identified with <code>rel=&quot;sponsored&quot;</code> attributes in our HTML and, where appropriate, with inline disclosures.
+            In the page&apos;s code, every affiliate link is marked <code>rel=&quot;sponsored&quot;</code>, which tells
+            search engines it&apos;s a paid link.
           </p>
-          <h2>Questions?</h2>
+
+          <h2>What a commission doesn&apos;t change</h2>
           <p>
-            If you have questions about our affiliate relationships or editorial policies, please contact us through the About page.
+            A commission never decides what an article says, which products it mentions or the order of a list. Some
+            of the products we write about pay us nothing. Nobody can pay for a review, a ranking or a place on a list,
+            and we don&apos;t publish star ratings. Our <Link href="/editorial-policy">editorial policy</Link> explains
+            how products are compared.
+          </p>
+
+          <h2>Ads</h2>
+          <p>
+            Some pages may show ads from Google AdSense. Google chooses those ads, not us, and an ad isn&apos;t a
+            recommendation. Advertisers don&apos;t see or approve articles before they&apos;re published.
+          </p>
+
+          <h2>Questions</h2>
+          <p>
+            Email <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
           </p>
         </div>
       </div>

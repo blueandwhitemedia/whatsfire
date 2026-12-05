@@ -1,10 +1,16 @@
 import Link from 'next/link'
 
+// The line that sits before affiliate links: the FTC wants it close to the link and seen before the click
+// (domains/whatsfire.com/affiliate-rules-2026-11-30.md). Amazon's sentence is required word for word wherever its
+// links appear, so pages with Amazon links pass amazon.
+export const AMAZON_LINE = 'As an Amazon Associate I earn from qualifying purchases.'
+
 interface DisclosureProps {
   variant?: 'default' | 'inline' | 'article'
+  amazon?: boolean
 }
 
-export default function Disclosure({ variant = 'default' }: DisclosureProps) {
+export default function Disclosure({ variant = 'default', amazon = false }: DisclosureProps) {
   if (variant === 'inline') {
     return (
       <span className="text-xs text-charcoal-400 italic">
@@ -17,24 +23,14 @@ export default function Disclosure({ variant = 'default' }: DisclosureProps) {
     )
   }
 
-  if (variant === 'article') {
-    return (
-      <div className="disclosure-banner my-6">
-        <strong className="text-charcoal-600">Affiliate Disclosure:</strong>{' '}
-        Some links in this article are affiliate links. If you sign up through our links, we may earn a commission at no extra cost to you. We only recommend tools and services we genuinely believe in.{' '}
-        <Link href="/disclosure" className="underline hover:text-charcoal-600 transition-colors">
-          Learn more about how we make money.
-        </Link>
-      </div>
-    )
-  }
-
+  const where = variant === 'article' ? 'this article' : 'this page'
   return (
-    <div className="disclosure-banner">
-      <strong className="text-charcoal-600">Advertising Disclosure:</strong>{' '}
-      What&apos;s FIRE? may earn a commission from affiliate links on this page. This does not influence our editorial opinions or rankings. We only recommend products we trust.{' '}
+    <div className={variant === 'article' ? 'disclosure-banner my-6' : 'disclosure-banner'}>
+      <strong className="text-charcoal-600">Affiliate links:</strong> {amazon && `${AMAZON_LINE} `}
+      Some links in {where} are affiliate links. If you buy or sign up through one, we may earn a commission, at no extra
+      cost to you. A commission doesn&apos;t decide what we write or which products we mention.{' '}
       <Link href="/disclosure" className="underline hover:text-charcoal-600 transition-colors">
-        Full disclosure
+        How the site makes money
       </Link>
       .
     </div>
